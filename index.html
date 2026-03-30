@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michal Guzik | Automation Architect & Growth Engineer</title>
+    <meta name="description" content="HR Tech & Automation Architect. Building systems at the intersection of HR, Marketing, and AI. 12+ years, 3M+ PLN ad spend, 30+ countries.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #1c2333;
+            --bg-elevated: #21283b;
+            --bg-hover: #282e3e;
+            --border: #30363d;
+            --border-light: #3d444d;
+            --text-primary: #e6edf3;
+            --text-secondary: #9eaab6;
+            --text-muted: #6b7688;
+            --teal: #2dd4a8;
+            --teal-dim: #1a9e7a;
+            --teal-glow: rgba(45, 212, 168, 0.15);
+            --teal-glow-strong: rgba(45, 212, 168, 0.3);
+            --amber: #e8a849;
+            --amber-dim: rgba(232, 168, 73, 0.15);
+            --pink: #e06c9f;
+            --pink-dim: rgba(224, 108, 159, 0.15);
+            --blue: #58a6ff;
+            --blue-dim: rgba(88, 166, 255, 0.12);
+            --purple: #a078ff;
+            --purple-dim: rgba(160, 120, 255, 0.15);
+            --sidebar-width: 270px;
+            --topbar-height: 52px;
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-med: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        html { font-size: 15px; scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow: hidden;
+            height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+        .app-shell { display: flex; height: 100vh; width: 100%; }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: var(--sidebar-width);
+            min-width: var(--sidebar-width);
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            transition: transform var(--transition-slow);
+        }
+        .sidebar-header { padding: 20px 16px 16px; border-bottom: 1px solid var(--border); }
+        .sidebar-identity { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .avatar {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--teal), var(--teal-dim));
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 16px; color: var(--bg-primary); flex-shrink: 0;
+        }
+        .sidebar-name { font-weight: 700; font-size: 15px; color: var(--text-primary); line-height: 1.2; }
+        .sidebar-tagline { font-size: 11px; color: var(--text-muted); font-weight: 500; letter-spacing: 0.3px; text-transform: uppercase; }
+        .status-indicator {
+            display: flex; align-items: center; gap: 8px; padding: 6px 10px;
+            background: var(--teal-glow); border: 1px solid rgba(45, 212, 168, 0.2);
+            border-radius: 8px; font-size: 12px; color: var(--teal); font-weight: 500;
+        }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+        .sidebar-nav { flex: 1; overflow-y: auto; padding: 8px 8px; }
+        .sidebar-nav::-webkit-scrollbar { width: 4px; }
+        .sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+        .sidebar-nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+        .nav-section-label {
+            font-size: 10px; font-weight: 600; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 0.8px; padding: 10px 12px 4px;
+        }
+        .nav-item {
+            display: flex; align-items: center; gap: 10px; padding: 7px 12px;
+            border-radius: 8px; cursor: pointer; transition: all var(--transition-fast);
+            font-size: 13px; font-weight: 500; color: var(--text-secondary);
+            user-select: none; position: relative;
+        }
+        .nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+        .nav-item.active { background: var(--teal-glow); color: var(--teal); }
+        .nav-item.active::before {
+            content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+            width: 3px; height: 18px; background: var(--teal); border-radius: 0 3px 3px 0;
+        }
+        .nav-icon { width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; opacity: 0.7; }
+        .nav-item.active .nav-icon { opacity: 1; }
+        .nav-years { font-size: 10px; color: var(--text-muted); margin-left: auto; font-family: 'JetBrains Mono', monospace; }
+        .nav-item.travel-item { border-left: 2px solid var(--amber); margin-left: 4px; }
+        .nav-item.travel-item.active { background: var(--amber-dim); color: var(--amber); }
+        .nav-item.travel-item.active::before { background: var(--amber); }
+
+        .sidebar-footer { padding: 10px 16px; border-top: 1px solid var(--border); }
+        .sidebar-footer-links { display: flex; gap: 12px; }
+        .sidebar-footer-link { font-size: 12px; color: var(--text-muted); text-decoration: none; transition: color var(--transition-fast); }
+        .sidebar-footer-link:hover { color: var(--teal); }
+
+        /* MAIN */
+        .main-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+        .topbar {
+            height: var(--topbar-height); min-height: var(--topbar-height);
+            background: var(--bg-secondary); border-bottom: 1px solid var(--border);
+            display: flex; align-items: center; padding: 0 24px; gap: 16px;
+        }
+        .topbar-title { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+        .topbar-breadcrumb { font-size: 12px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+        .hamburger { display: none; background: none; border: none; color: var(--text-secondary); font-size: 20px; cursor: pointer; padding: 4px; }
+        .topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+        .topbar-btn {
+            padding: 6px 14px; border-radius: 8px; border: 1px solid var(--border);
+            background: transparent; color: var(--text-secondary); font-size: 12px;
+            font-weight: 500; cursor: pointer; transition: all var(--transition-fast);
+            font-family: inherit; display: flex; align-items: center; gap: 6px; text-decoration: none;
+        }
+        .topbar-btn:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border-light); }
+        .topbar-btn.primary { background: var(--teal); color: var(--bg-primary); border-color: var(--teal); font-weight: 600; }
+        .topbar-btn.primary:hover { background: var(--teal-dim); border-color: var(--teal-dim); color: white; }
+
+        .content-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; scroll-behavior: smooth; position: relative; z-index: 1; }
+        .content-scroll::-webkit-scrollbar { width: 6px; }
+        .content-scroll::-webkit-scrollbar-track { background: transparent; }
+        .content-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+        .tab-panel { display: none; animation: fadeSlideIn var(--transition-slow) forwards; }
+        .tab-panel.active { display: block; }
+        @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .panel-inner { max-width: 900px; margin: 0 auto; padding: 32px 40px 80px; }
+
+        /* HERO */
+        .hero-section { padding: 48px 0 40px; }
+        .hero-greeting { font-size: 13px; font-weight: 600; color: var(--teal); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; font-family: 'JetBrains Mono', monospace; }
+        .hero-name {
+            font-size: 48px; font-weight: 900; line-height: 1.1; margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero-subtitle { font-size: 20px; color: var(--text-secondary); font-weight: 400; line-height: 1.5; max-width: 640px; }
+        .hero-subtitle strong { color: var(--teal); font-weight: 600; }
+        .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+        .hero-tag {
+            padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;
+            border: 1px solid var(--border); color: var(--text-secondary); background: var(--bg-secondary);
+            transition: all var(--transition-fast);
+        }
+        .hero-tag:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-glow); }
+
+        /* STATS */
+        .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 32px 0; }
+        .stat-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 20px; transition: all var(--transition-fast); }
+        .stat-card:hover { border-color: var(--border-light); transform: translateY(-2px); }
+        .stat-value { font-size: 28px; font-weight: 800; color: var(--teal); font-family: 'JetBrains Mono', monospace; }
+        .stat-label { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-top: 4px; }
+
+        /* SECTIONS */
+        .section-header { display: flex; align-items: center; gap: 12px; margin: 40px 0 20px; }
+        .section-title { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; white-space: nowrap; }
+        .section-line { flex: 1; height: 1px; background: var(--border); }
+
+        /* TIMELINE CARDS */
+        .timeline-card {
+            display: flex; gap: 16px; padding: 16px; background: var(--bg-secondary);
+            border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px;
+            cursor: pointer; transition: all var(--transition-fast);
+        }
+        .timeline-card:hover { border-color: var(--teal); background: var(--bg-tertiary); transform: translateX(4px); }
+        .timeline-card.travel-card:hover { border-color: var(--amber); }
+        .tl-logo {
+            width: 44px; height: 44px; border-radius: 10px; background: var(--bg-elevated);
+            border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+            font-size: 18px; flex-shrink: 0;
+        }
+        .tl-info { flex: 1; min-width: 0; }
+        .tl-role { font-weight: 600; font-size: 14px; color: var(--text-primary); }
+        .tl-company { font-size: 13px; color: var(--text-secondary); }
+        .tl-years { font-size: 12px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+        .tl-arrow { color: var(--text-muted); font-size: 16px; align-self: center; transition: transform var(--transition-fast); }
+        .timeline-card:hover .tl-arrow { transform: translateX(4px); color: var(--teal); }
+        .timeline-card.travel-card:hover .tl-arrow { color: var(--amber); }
+
+        /* DETAIL PAGES */
+        .detail-header { padding: 40px 0 32px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+        .detail-company-row { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+        .detail-logo {
+            width: 56px; height: 56px; border-radius: 14px; background: var(--bg-elevated);
+            border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 26px;
+        }
+        .detail-company-name { font-size: 24px; font-weight: 800; }
+        .detail-period { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--teal); font-weight: 500; }
+        .detail-role-title { font-size: 18px; color: var(--text-secondary); font-weight: 500; margin-top: 8px; }
+        .detail-desc { font-size: 15px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 32px; }
+
+        .accomplishments-grid { display: grid; gap: 16px; margin-bottom: 32px; }
+        .accomplishment-card {
+            background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px;
+            padding: 24px; transition: border-color var(--transition-fast);
+        }
+        .accomplishment-card:hover { border-color: var(--border-light); }
+        .acc-title { font-weight: 700; font-size: 15px; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .acc-badge { display: inline-flex; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+        .acc-badge.automation { background: var(--teal-glow); color: var(--teal); }
+        .acc-badge.growth { background: var(--pink-dim); color: var(--pink); }
+        .acc-badge.data { background: var(--blue-dim); color: var(--blue); }
+        .acc-badge.ai { background: var(--amber-dim); color: var(--amber); }
+        .acc-badge.leadership { background: var(--purple-dim); color: var(--purple); }
+        .acc-badge.ppc { background: rgba(255, 120, 80, 0.15); color: #ff7850; }
+        .acc-text { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+        .tech-pill {
+            padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 500;
+            font-family: 'JetBrains Mono', monospace; background: var(--bg-tertiary);
+            color: var(--text-muted); border: 1px solid var(--border);
+        }
+
+        .screenshot-area {
+            background: var(--bg-secondary); border: 1px dashed var(--border-light);
+            border-radius: 12px; padding: 48px; text-align: center; color: var(--text-muted);
+            font-size: 13px; margin: 24px 0;
+        }
+        .screenshot-area .icon { font-size: 32px; margin-bottom: 12px; }
+
+        /* BULLET LIST */
+        .detail-list { list-style: none; padding: 0; margin: 16px 0 24px; }
+        .detail-list li {
+            padding: 8px 0 8px 20px; position: relative; font-size: 14px;
+            color: var(--text-secondary); line-height: 1.6; border-bottom: 1px solid rgba(48,54,61,0.4);
+        }
+        .detail-list li:last-child { border-bottom: none; }
+        .detail-list li::before {
+            content: ''; position: absolute; left: 0; top: 16px;
+            width: 6px; height: 6px; border-radius: 50%; background: var(--teal); opacity: 0.6;
+        }
+
+        /* SUB-ROLE inside a tab */
+        .sub-role {
+            padding: 24px; background: var(--bg-secondary); border: 1px solid var(--border);
+            border-radius: 12px; margin-bottom: 24px;
+        }
+        .sub-role-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+        .sub-role-title { font-weight: 700; font-size: 16px; }
+        .sub-role-period { font-size: 12px; color: var(--teal); font-family: 'JetBrains Mono', monospace; }
+        .sub-role-company { font-size: 13px; color: var(--text-muted); }
+        .sub-role-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.65; margin-bottom: 12px; }
+
+        /* AUSTRALIA */
+        .travel-hero { padding: 48px 0 32px; text-align: center; }
+        .travel-hero-title {
+            font-size: 36px; font-weight: 900;
+            background: linear-gradient(135deg, var(--amber), #f0c060);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .travel-hero-sub { font-size: 16px; color: var(--text-secondary); margin-top: 8px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .travel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 32px 0; }
+        .travel-stat {
+            background: var(--bg-secondary); border: 1px solid var(--border);
+            border-radius: 12px; padding: 18px; text-align: center;
+        }
+        .travel-stat-val { font-size: 22px; font-weight: 800; color: var(--amber); font-family: 'JetBrains Mono', monospace; }
+        .travel-stat-label { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+        .travel-timeline-item {
+            display: flex; gap: 16px; padding: 20px; background: var(--bg-secondary);
+            border: 1px solid var(--border); border-radius: 12px; margin-bottom: 12px;
+        }
+        .travel-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--amber); flex-shrink: 0; margin-top: 4px; }
+        .travel-title { font-weight: 600; font-size: 15px; }
+        .travel-sub { font-size: 13px; color: var(--text-secondary); margin-top: 4px; line-height: 1.6; }
+
+        /* PROJECTS */
+        .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 32px 0; }
+        .project-card {
+            background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px;
+            padding: 24px; transition: all var(--transition-fast); cursor: pointer;
+        }
+        .project-card:hover { border-color: var(--teal); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+        .project-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+        .project-icon {
+            width: 40px; height: 40px; border-radius: 10px; display: flex;
+            align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+        }
+        .project-name { font-weight: 700; font-size: 15px; }
+        .project-type { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+        .project-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+        .project-link {
+            display: inline-flex; align-items: center; gap: 4px; margin-top: 12px;
+            font-size: 12px; color: var(--teal); font-weight: 500; text-decoration: none;
+            transition: gap var(--transition-fast);
+        }
+        .project-link:hover { gap: 8px; }
+
+        /* CONTACT */
+        .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 32px 0; }
+        .contact-card {
+            background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px;
+            padding: 24px; display: flex; align-items: center; gap: 16px;
+            transition: all var(--transition-fast); text-decoration: none; color: inherit;
+        }
+        .contact-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+        .contact-icon {
+            width: 48px; height: 48px; border-radius: 12px; background: var(--teal-glow);
+            display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+        }
+        .contact-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+        .contact-value { font-weight: 600; font-size: 15px; color: var(--text-primary); }
+
+        /* SKILLS */
+        .skills-section { margin: 40px 0; }
+        .skill-category { margin-bottom: 24px; }
+        .skill-cat-title { font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill-pill {
+            padding: 6px 14px; border-radius: 8px; font-size: 12px; font-weight: 500;
+            background: var(--bg-secondary); border: 1px solid var(--border); color: var(--text-secondary);
+            transition: all var(--transition-fast);
+        }
+        .skill-pill:hover { border-color: var(--teal); color: var(--teal); }
+
+        /* INFO CARDS */
+        .info-cards { display: grid; gap: 12px; margin: 24px 0; }
+        .info-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 18px 24px; }
+        .info-card-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+        .info-card-sub { font-size: 13px; color: var(--text-secondary); }
+        .lang-bar-container { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+        .lang-bar { flex: 1; height: 4px; background: var(--bg-elevated); border-radius: 2px; overflow: hidden; }
+        .lang-bar-fill { height: 100%; border-radius: 2px; background: var(--teal); transition: width 1s cubic-bezier(0.16, 1, 0.3, 1); }
+        .lang-level { font-size: 11px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; min-width: 60px; }
+
+        /* BELIEFS QUOTE */
+        .beliefs-block {
+            background: var(--bg-secondary); border-left: 3px solid var(--teal);
+            border-radius: 0 12px 12px 0; padding: 20px 24px; margin: 24px 0;
+            font-size: 14px; color: var(--text-secondary); line-height: 1.7; font-style: italic;
+        }
+
+        /* MOBILE */
+        .mobile-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 90; }
+        .mobile-overlay.visible { display: block; }
+        @media (max-width: 768px) {
+            .sidebar { position: fixed; top: 0; left: 0; bottom: 0; transform: translateX(-100%); z-index: 100; }
+            .sidebar.open { transform: translateX(0); }
+            .hamburger { display: block; }
+            .panel-inner { padding: 24px 20px 80px; }
+            .hero-name { font-size: 32px; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .projects-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .travel-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Noise */
+        .main-area::before {
+            content: ''; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 0;
+        }
+
+        /* CMD PALETTE */
+        .search-hint {
+            display: flex; align-items: center; gap: 8px; padding: 7px 12px;
+            border-radius: 8px; border: 1px solid var(--border); background: var(--bg-tertiary);
+            font-size: 12px; color: var(--text-muted); cursor: pointer;
+            transition: border-color var(--transition-fast); min-width: 180px;
+        }
+        .search-hint:hover { border-color: var(--border-light); }
+        .search-kbd {
+            font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 2px 6px;
+            border-radius: 4px; background: var(--bg-elevated); border: 1px solid var(--border);
+            color: var(--text-muted); margin-left: auto;
+        }
+        .cmd-palette-overlay {
+            display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6); z-index: 1000; align-items: flex-start;
+            justify-content: center; padding-top: 20vh;
+        }
+        .cmd-palette-overlay.visible { display: flex; }
+        .cmd-palette {
+            width: 520px; max-width: 90vw; background: var(--bg-secondary);
+            border: 1px solid var(--border); border-radius: 14px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5); overflow: hidden;
+        }
+        .cmd-input-wrap { padding: 16px; border-bottom: 1px solid var(--border); }
+        .cmd-input { width: 100%; background: transparent; border: none; outline: none; font-size: 16px; font-family: inherit; color: var(--text-primary); }
+        .cmd-input::placeholder { color: var(--text-muted); }
+        .cmd-results { max-height: 300px; overflow-y: auto; padding: 8px; }
+        .cmd-result-item {
+            display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+            border-radius: 8px; cursor: pointer; transition: background var(--transition-fast);
+            font-size: 14px; color: var(--text-secondary);
+        }
+        .cmd-result-item:hover, .cmd-result-item.selected { background: var(--bg-hover); color: var(--text-primary); }
+        .cmd-result-icon { width: 20px; text-align: center; opacity: 0.6; }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-identity">
+                <div class="avatar">MG</div>
+                <div>
+                    <div class="sidebar-name">Michal Guzik</div>
+                    <div class="sidebar-tagline">Automation Architect</div>
+                </div>
+            </div>
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                Open to opportunities
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Overview</div>
+            <div class="nav-item active" data-tab="overview">
+                <span class="nav-icon">&equiv;</span>
+                <span>Home</span>
+            </div>
+
+            <div class="nav-section-label">Experience</div>
+            <div class="nav-item" data-tab="adventure">
+                <span class="nav-icon">&#9670;</span>
+                <span>Adventure &amp; HireAds</span>
+                <span class="nav-years">23-26</span>
+            </div>
+            <div class="nav-item" data-tab="kidsy">
+                <span class="nav-icon">&#9679;</span>
+                <span>Kidsy.pl</span>
+                <span class="nav-years">25+</span>
+            </div>
+            <div class="nav-item" data-tab="dryg">
+                <span class="nav-icon">&#9650;</span>
+                <span>Grupa Pracuj</span>
+                <span class="nav-years">21-23</span>
+            </div>
+            <div class="nav-item" data-tab="yetiz">
+                <span class="nav-icon">&#9632;</span>
+                <span>Yetiz &amp; Freelance</span>
+                <span class="nav-years">18-21</span>
+            </div>
+            <div class="nav-item travel-item" data-tab="australia">
+                <span class="nav-icon">&#10038;</span>
+                <span>Australia &amp; Asia</span>
+                <span class="nav-years">15-18</span>
+            </div>
+            <div class="nav-item" data-tab="manpower">
+                <span class="nav-icon">&#9673;</span>
+                <span>ManpowerGroup &amp; More</span>
+                <span class="nav-years">11-15</span>
+            </div>
+
+            <div class="nav-section-label">More</div>
+            <div class="nav-item" data-tab="projects">
+                <span class="nav-icon">&#9883;</span>
+                <span>Projects</span>
+            </div>
+            <div class="nav-item" data-tab="contact">
+                <span class="nav-icon">&#9993;</span>
+                <span>Contact &amp; Info</span>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-footer-links">
+                <a href="https://www.linkedin.com/in/michalguzik1/" target="_blank" class="sidebar-footer-link">LinkedIn</a>
+                <a href="mailto:michalmguzik@gmail.com" class="sidebar-footer-link">Email</a>
+                <a href="https://hireads.pl" target="_blank" class="sidebar-footer-link">HireAds</a>
+            </div>
+        </div>
+    </aside>
+
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+
+    <!-- MAIN -->
+    <main class="main-area">
+        <div class="topbar">
+            <button class="hamburger" id="hamburger">&#9776;</button>
+            <div class="topbar-title" id="topbarTitle"><span>&equiv;</span> Home</div>
+            <div class="topbar-breadcrumb" id="topbarBreadcrumb">michal.guzik/overview</div>
+            <div class="topbar-actions">
+                <div class="search-hint" id="searchHint">
+                    <span>&#128269;</span> Search...
+                    <span class="search-kbd">Ctrl K</span>
+                </div>
+                <a href="mailto:michalmguzik@gmail.com" class="topbar-btn primary">&#9993; Contact</a>
+            </div>
+        </div>
+
+        <div class="content-scroll">
+
+            <!-- ===== OVERVIEW ===== -->
+            <div class="tab-panel active" id="panel-overview">
+                <div class="panel-inner">
+                    <div class="hero-section">
+                        <div class="hero-greeting">// hello world</div>
+                        <h1 class="hero-name">Michal Guzik</h1>
+                        <p class="hero-subtitle">
+                            I build <strong>automated engines</strong> at the intersection of HR, Marketing & AI. From international recruitment to full-stack automation platforms &mdash; I turn manual processes into scalable, intelligent systems.
+                        </p>
+                        <div class="hero-tags">
+                            <span class="hero-tag">Automation Architecture</span>
+                            <span class="hero-tag">AI & LLM Workflows</span>
+                            <span class="hero-tag">Growth Engineering</span>
+                            <span class="hero-tag">Ad Platform Integration</span>
+                            <span class="hero-tag">Analytics & BI</span>
+                            <span class="hero-tag">HR Tech</span>
+                            <span class="hero-tag">No/Low-Code</span>
+                            <span class="hero-tag">PPC & Performance</span>
+                            <span class="hero-tag">SaaS Marketing</span>
+                        </div>
+                    </div>
+
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <div class="stat-value">12+</div>
+                            <div class="stat-label">Years in Tech & HR</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">3M+</div>
+                            <div class="stat-label">PLN Total Ad Spend</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">80K</div>
+                            <div class="stat-label">Users Acquired (dryg.pl)</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">30+</div>
+                            <div class="stat-label">Countries Visited</div>
+                        </div>
+                    </div>
+
+                    <div class="beliefs-block">
+                        "I believe in Product-Led over Sales-Led, Agile over Waterfall, assisted over last-click attribution, and talking to end-users rather than going blindly all-in on the data."
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-title">Career Timeline</span>
+                        <div class="section-line"></div>
+                    </div>
+
+                    <div class="timeline-card" data-goto="adventure">
+                        <div class="tl-logo">&#9670;</div>
+                        <div class="tl-info">
+                            <div class="tl-role">Founder & Growth Consultant</div>
+                            <div class="tl-company">ADVENTURE &middot; HireAds &middot; Softgarden</div>
+                        </div>
+                        <div class="tl-years">2023 - 2026</div>
+                        <div class="tl-arrow">&rarr;</div>
+                    </div>
+                    <div class="timeline-card" data-goto="kidsy">
+                        <div class="tl-logo">&#9679;</div>
+                        <div class="tl-info">
+                            <div class="tl-role">Co-Founder & Tech Lead</div>
+                            <div class="tl-company">Kidsy.pl</div>
+                        </div>
+                        <div class="tl-years">2025 - Now</div>
+                        <div class="tl-arrow">&rarr;</div>
+                    </div>
+                    <div class="timeline-card" data-goto="dryg">
+                        <div class="tl-logo">&#9650;</div>
+                        <div class="tl-info">
+                            <div class="tl-role">Growth Manager</div>
+                            <div class="tl-company">dryg.pl &middot; Grupa Pracuj</div>
+                        </div>
+                        <div class="tl-years">2021 - 2023</div>
+                        <div class="tl-arrow">&rarr;</div>
+                    </div>
+                    <div class="timeline-card" data-goto="yetiz">
+                        <div class="tl-logo">&#9632;</div>
+                        <div class="tl-info">
+                            <div class="tl-role">Digital Marketing & Automation Specialist</div>
+                            <div class="tl-company">Yetiz Interactive &middot; Trend Home &middot; Freelance</div>
+                        </div>
+                        <div class="tl-years">2018 - 2021</div>
+                        <div class="tl-arrow">&rarr;</div>
+                    </div>
+                    <div class="timeline-card travel-card" data-goto="australia">
+                        <div class="tl-logo" style="background: var(--amber-dim); border-color: rgba(232,168,73,0.3);">&#10038;</div>
+                        <div class="tl-info">
+                            <div class="tl-role">Full-time Traveler</div>
+                            <div class="tl-company">Australia & Asia Sabbatical</div>
+                        </div>
+                        <div class="tl-years">2015 - 2018</div>
+                        <div class="tl-arrow">&rarr;</div>
+                    </div>
+                    <div class="timeline-card" data-goto="manpower">
+                        <div class="tl-logo">&#9673;</div>
+                        <div class="tl-info">
+                            <div class="tl-role">RPO Recruiter & HR Admin</div>
+                            <div class="tl-company">ManpowerGroup &middot; IPK &middot; Intel &middot; Transcom</div>
+                        </div>
+                        <div class="tl-years">2011 - 2015</div>
+                        <div class="tl-arrow">&rarr;</div>
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-title">Education</span>
+                        <div class="section-line"></div>
+                    </div>
+                    <div class="info-card" style="margin-bottom: 12px;">
+                        <div class="info-card-title">MA in Industrial & Organizational Psychology</div>
+                        <div class="info-card-sub">University of Gdansk &middot; 2009 - 2014</div>
+                    </div>
+                    <div class="info-card" style="margin-bottom: 12px;">
+                        <div class="info-card-title">Psychology (Exchange)</div>
+                        <div class="info-card-sub">University of Leuven, Belgium &middot; 2013</div>
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-title">Certifications</span>
+                        <div class="section-line"></div>
+                    </div>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                        <div class="info-card" style="flex:1; min-width:200px;">
+                            <div class="info-card-title">C1 Advanced (Cambridge)</div>
+                            <div class="info-card-sub">English Proficiency</div>
+                        </div>
+                        <div class="info-card" style="flex:1; min-width:200px;">
+                            <div class="info-card-title">TOEFL</div>
+                            <div class="info-card-sub">English Proficiency</div>
+                        </div>
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-title">Volunteer</span>
+                        <div class="section-line"></div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-card-title">HR Associate</div>
+                        <div class="info-card-sub">Erasmus Student Network &middot; Sep 2013 - Jun 2014</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== ADVENTURE & HIREADS ===== -->
+            <div class="tab-panel" id="panel-adventure">
+                <div class="panel-inner">
+                    <div class="detail-header">
+                        <div class="detail-company-row">
+                            <div class="detail-logo">&#9670;</div>
+                            <div>
+                                <div class="detail-company-name">ADVENTURE</div>
+                                <div class="detail-period">Feb 2023 &mdash; Mar 2026</div>
+                            </div>
+                        </div>
+                        <div class="detail-role-title">Founder & Growth Consultant &middot; Solo Freelance</div>
+                    </div>
+
+                    <p class="detail-desc">
+                        ADVENTURE is the freelance umbrella under which I operate multiple tracks: providing growth consulting to E-Commerce and SaaS clients, building and scaling HireAds as a recruitment automation agency, and leading the digital transformation of social media campaigns for softgarden, a major German ATS. Across all tracks, the through-line is the same: optimizing customer acquisition channels, automating workflows with AI, and turning manual processes into systems.
+                    </p>
+
+                    <!-- Growth Consultant -->
+                    <div class="sub-role">
+                        <div class="sub-role-header">
+                            <div class="sub-role-title">Growth Consultant</div>
+                            <div class="sub-role-period">Feb 2023 &mdash; Present</div>
+                        </div>
+                        <div class="sub-role-desc">Expert consulting, training, and hands-on strategy execution for E-Commerce and SaaS clients. Optimizing acquisition channels, performing effectiveness analyses, and fine-tuning campaigns using PPC platforms, marketing automation, and AI tools.</div>
+                        <div class="tech-stack">
+                            <span class="tech-pill">Google Ads</span>
+                            <span class="tech-pill">Meta Ads</span>
+                            <span class="tech-pill">GA4</span>
+                            <span class="tech-pill">Marketing Automation</span>
+                            <span class="tech-pill">AI Tools</span>
+                        </div>
+                    </div>
+
+                    <!-- HireAds -->
+                    <div class="section-header">
+                        <span class="section-title">hireads.pl &mdash; Recruitment Automation Platform</span>
+                        <div class="section-line"></div>
+                    </div>
+
+                    <div class="accomplishments-grid">
+                        <div class="accomplishment-card">
+                            <div class="acc-title">
+                                Brand & Business Architecture
+                                <span class="acc-badge growth">GROWTH</span>
+                            </div>
+                            <p class="acc-text">Built the entire business from the ground up: brand strategy, web infrastructure, Shopify e-commerce, and social presence. Helping companies and agencies attract jobseekers through targeted social media advertising, specializing in reaching passive candidates and optimizing recruitment campaigns.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Shopify</span>
+                                <span class="tech-pill">Softr</span>
+                                <span class="tech-pill">Zapier</span>
+                                <span class="tech-pill">Meta Ads</span>
+                            </div>
+                        </div>
+                        <div class="accomplishment-card">
+                            <div class="acc-title">
+                                Full-Stack Automation Platform
+                                <span class="acc-badge automation">AUTOMATION</span>
+                            </div>
+                            <p class="acc-text">Architected an integrated system where the entire client journey &mdash; from purchase to campaign launch &mdash; is automated. Clients self-serve through Shopify, approve via Softr workflows, and campaigns deploy with minimal manual intervention.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Shopify API</span>
+                                <span class="tech-pill">Softr</span>
+                                <span class="tech-pill">Airtable</span>
+                                <span class="tech-pill">Webhooks</span>
+                            </div>
+                        </div>
+                        <div class="accomplishment-card">
+                            <div class="acc-title">
+                                Performance Sourcing
+                                <span class="acc-badge ppc">PPC</span>
+                            </div>
+                            <p class="acc-text">Executed data-driven social media campaigns to identify and deliver qualified candidates directly to client pipelines. Leveraging analytics to continuously optimize campaign ROI and candidate quality across multiple platforms.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Meta Ads</span>
+                                <span class="tech-pill">Google Ads</span>
+                                <span class="tech-pill">GA4</span>
+                                <span class="tech-pill">Looker Studio</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="screenshot-area">
+                        <div class="icon">&#128247;</div>
+                        <div>HireAds platform screenshot placeholder</div>
+                    </div>
+
+                    <!-- Softgarden -->
+                    <div class="section-header">
+                        <span class="section-title">softgarden.io &mdash; Social Media Campaign Automation</span>
+                        <div class="section-line"></div>
+                    </div>
+
+                    <div class="accomplishments-grid">
+                        <div class="accomplishment-card">
+                            <div class="acc-title">
+                                AI-Powered Campaign Pipeline
+                                <span class="acc-badge ai">AI</span>
+                            </div>
+                            <p class="acc-text">Developed a custom pipeline using Google Apps Script to ingest XML job feeds into a central hub. Integrated GPT-4 API to automatically categorize roles, select optimal distribution channels, write ad copy, and generate voiceovers via ElevenLabs.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Google Apps Script</span>
+                                <span class="tech-pill">GPT-4 API</span>
+                                <span class="tech-pill">ElevenLabs</span>
+                                <span class="tech-pill">XML Feeds</span>
+                            </div>
+                        </div>
+                        <div class="accomplishment-card">
+                            <div class="acc-title">
+                                No-Code to Custom Dashboard
+                                <span class="acc-badge automation">AUTOMATION</span>
+                            </div>
+                            <p class="acc-text">Transitioned from a no-code MVP to a full custom-coded dashboard. Managing a team of 2 developers, integrating APIs from Facebook, Instagram, YouTube, LinkedIn, and TikTok for multi-platform campaign management at scale.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Meta API</span>
+                                <span class="tech-pill">LinkedIn API</span>
+                                <span class="tech-pill">TikTok API</span>
+                                <span class="tech-pill">YouTube API</span>
+                                <span class="tech-pill">Zapier</span>
+                                <span class="tech-pill">Slack</span>
+                            </div>
+                        </div>
+                        <div class="accomplishment-card">
+                            <div class="acc-title">
+                                Metrics & Reporting Automation
+                                <span class="acc-badge data">DATA</span>
+                            </div>
+                            <p class="acc-text">Built automated campaign performance reporting using Windsor.ai piped into Google Sheets, with Slack notifications keeping campaign managers informed of KPIs and anomalies in real-time.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Windsor.ai</span>
+                                <span class="tech-pill">Google Sheets</span>
+                                <span class="tech-pill">Slack API</span>
+                                <span class="tech-pill">Zapier</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="screenshot-area">
+                        <div class="icon">&#128247;</div>
+                        <div>Softgarden dashboard / workflow screenshot placeholder</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== KIDSY ===== -->
+            <div class="tab-panel" id="panel-kidsy">
+                <div class="panel-inner">
+                    <div class="detail-header">
+                        <div class="detail-company-row">
+                            <div class="detail-logo">&#9679;</div>
+                            <div>
+                                <div class="detail-company-name">Kidsy.pl</div>
+                                <div class="detail-period">May 2025 &mdash; Present</div>
+                            </div>
+                        </div>
+                        <div class="detail-role-title">Co-Founder & Tech Lead &middot; Startup</div>
+                    </div>
+
+                    <p class="detail-desc">
+                        A comprehensive marketplace for local kids' activities in the Gdansk region. Built from zero to 600+ listings using AI-driven data enrichment and automated content generation &mdash; turning a manual directory into a living, self-updating platform.
+                    </p>
+
+                    <div class="accomplishments-grid">
+                        <div class="accomplishment-card">
+                            <div class="acc-title">MVP Marketplace <span class="acc-badge growth">GROWTH</span></div>
+                            <p class="acc-text">Built a comprehensive MVP marketplace on Softr.io with a database of 600+ local activities. Designed the UX, category taxonomy, search, and provider profiles from scratch.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Softr</span>
+                                <span class="tech-pill">Airtable</span>
+                            </div>
+                        </div>
+                        <div class="accomplishment-card">
+                            <div class="acc-title">n8n Orchestration Engine <span class="acc-badge automation">AUTOMATION</span></div>
+                            <p class="acc-text">Designed a complex multi-step workflow in n8n chaining Google Places API, Jina, LLaMA, and Facebook Graph API for automated data enrichment. New providers are discovered, scraped, and enriched without human input.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">n8n</span>
+                                <span class="tech-pill">Google Places API</span>
+                                <span class="tech-pill">Jina</span>
+                                <span class="tech-pill">LLaMA</span>
+                                <span class="tech-pill">Facebook Graph API</span>
+                            </div>
+                        </div>
+                        <div class="accomplishment-card">
+                            <div class="acc-title">AI-Driven Content Pipeline <span class="acc-badge ai">AI</span></div>
+                            <p class="acc-text">Implemented LLM-based web scraping to "read" provider websites and automatically generate SEO-optimized marketplace descriptions, metadata, and category assignments. Content quality rivals hand-written copy.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">LLM Scraping</span>
+                                <span class="tech-pill">SEO</span>
+                                <span class="tech-pill">Content Generation</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="screenshot-area">
+                        <div class="icon">&#128247;</div>
+                        <div>Kidsy.pl marketplace screenshot placeholder</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== GRUPA PRACUJ ===== -->
+            <div class="tab-panel" id="panel-dryg">
+                <div class="panel-inner">
+                    <div class="detail-header">
+                        <div class="detail-company-row">
+                            <div class="detail-logo">&#9650;</div>
+                            <div>
+                                <div class="detail-company-name">Grupa Pracuj</div>
+                                <div class="detail-period">May 2021 &mdash; Feb 2023 &middot; 1 yr 10 mo</div>
+                            </div>
+                        </div>
+                        <div class="detail-role-title">Growth Manager &middot; dryg.pl</div>
+                    </div>
+
+                    <p class="detail-desc">
+                        Grupa Pracuj is Poland's largest HR tech company, operating Pracuj.pl &mdash; the #1 job board. I was part of the management team for dryg.pl, a greenfield blue-collar job board launched under the Grupa Pracuj umbrella. Responsible for launch, growth marketing, team building, and the analytics infrastructure that connected every PLN spent to user conversion.
+                    </p>
+
+                    <div class="accomplishments-grid">
+                        <div class="accomplishment-card">
+                            <div class="acc-title">Go-To-Market & Launch <span class="acc-badge growth">GROWTH</span></div>
+                            <p class="acc-text">Executed the GTM strategy for the June 2021 launch. Established a full mix of traffic acquisition channels: PPC, marketing automation, SEO, social media, and partnerships. Achieved 80K registered users within the first 16 months.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Growth Strategy</span>
+                                <span class="tech-pill">Go-to-Market</span>
+                                <span class="tech-pill">User Acquisition</span>
+                            </div>
+                        </div>
+                        <div class="accomplishment-card">
+                            <div class="acc-title">Team & Budget Ownership <span class="acc-badge leadership">LEADERSHIP</span></div>
+                            <p class="acc-text">Recruited, trained, and managed a team of 4 specialists covering PPC, analytics, social media, and content creation. Managed yearly marketing budgets. Built relationships with external agencies and oversaw large-scale outdoor campaigns. Presented yearly results to the board of directors of Grupa Pracuj.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Team Management</span>
+                                <span class="tech-pill">Budget Ownership</span>
+                                <span class="tech-pill">Board Presentations</span>
+                            </div>
+                        </div>
+                        <div class="accomplishment-card">
+                            <div class="acc-title">Business Intelligence & Analytics <span class="acc-badge data">DATA</span></div>
+                            <p class="acc-text">Built the entire business analytics infrastructure from scratch. Automated the data flow between marketing spend and user conversion funnels. Set up product and business analytics tools, optimized conversion funnels, and created full-funnel attribution.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">GA4</span>
+                                <span class="tech-pill">Looker Studio</span>
+                                <span class="tech-pill">GTM</span>
+                                <span class="tech-pill">Google Ads</span>
+                                <span class="tech-pill">Meta Ads</span>
+                                <span class="tech-pill">SQL</span>
+                            </div>
+                        </div>
+                        <div class="accomplishment-card">
+                            <div class="acc-title">Product & Strategy <span class="acc-badge growth">PRODUCT</span></div>
+                            <p class="acc-text">Conducted user experience interviews, market research, and competitive analysis. Took part in creation of strategy and expansion plans. Worked closely with product to optimize the user journey from first click to registration.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">UX Research</span>
+                                <span class="tech-pill">Competitor Analysis</span>
+                                <span class="tech-pill">Conversion Optimization</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="screenshot-area">
+                        <div class="icon">&#128247;</div>
+                        <div>dryg.pl / analytics dashboard screenshot placeholder</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== YETIZ & FREELANCE ===== -->
+            <div class="tab-panel" id="panel-yetiz">
+                <div class="panel-inner">
+                    <div class="detail-header">
+                        <div class="detail-company-row">
+                            <div class="detail-logo">&#9632;</div>
+                            <div>
+                                <div class="detail-company-name">Digital Marketing Era</div>
+                                <div class="detail-period">2018 &mdash; 2021</div>
+                            </div>
+                        </div>
+                        <div class="detail-role-title">Agency, In-House & Freelance &middot; 4 concurrent roles</div>
+                    </div>
+
+                    <p class="detail-desc">
+                        A high-intensity period spanning agency work, in-house e-commerce, a sports-tech startup, and freelance consulting &mdash; often simultaneously. This chapter cemented expertise in ad platform integrations, chatbot automation, multi-market e-commerce, and data-driven reporting across 150K+ PLN monthly budgets.
+                    </p>
+
+                    <!-- Yetiz -->
+                    <div class="sub-role">
+                        <div class="sub-role-header">
+                            <div class="sub-role-title">Digital Marketing Specialist</div>
+                            <div class="sub-role-period">May 2019 &mdash; Apr 2021</div>
+                            <div class="sub-role-company">Yetiz Interactive &middot; 360 Digital Agency &middot; Gdansk</div>
+                        </div>
+                        <div class="sub-role-desc">At Yetiz, a full-service digital marketing agency, I worked across verticals: real-estate, beauty & cosmetics, finance, e-commerce, hospitality, SaaS, and insurance.</div>
+                        <ul class="detail-list">
+                            <li>Planning, setting up, and optimizing Google and Facebook Ads campaigns across all client verticals</li>
+                            <li>Managing total ad spend budgets of 150K+ PLN monthly across European markets</li>
+                            <li>Setting up and managing Marketing Automation solutions for lead nurturing and conversion</li>
+                            <li>Developing and implementing Messenger chatbots for lead generation</li>
+                            <li>Conducting competitive analysis, estimations, and quality audits</li>
+                            <li>Configuring Google Tag Manager, Google Analytics, and Google Data Studio reporting</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <span class="tech-pill">Google Ads</span>
+                            <span class="tech-pill">Meta Ads</span>
+                            <span class="tech-pill">GTM</span>
+                            <span class="tech-pill">Looker Studio</span>
+                            <span class="tech-pill">ManyChat</span>
+                            <span class="tech-pill">Chatfuel</span>
+                        </div>
+                    </div>
+
+                    <!-- Trend Home -->
+                    <div class="sub-role">
+                        <div class="sub-role-header">
+                            <div class="sub-role-title">Marketing Specialist</div>
+                            <div class="sub-role-period">Nov 2018 &mdash; Oct 2019</div>
+                            <div class="sub-role-company">Trend Home &middot; Polish Furniture Brand &middot; European Reach</div>
+                        </div>
+                        <div class="sub-role-desc">Led the marketing function at a Polish furniture brand selling across European markets via multiple marketplaces and direct channels.</div>
+                        <ul class="detail-list">
+                            <li>Led a 4-person team covering digital campaigns, social media, content, marketplace listings, influencer relations, and website development</li>
+                            <li>Executed performance campaigns for Polish, British, and French markets</li>
+                            <li>Set up and managed sales across Amazon (GB, FR, DE, SP, IT), eBay (GB, FR, DE), Allegro (PL), Groupon (PL, GB, DE, FR)</li>
+                            <li>Configured product feeds for multiple marketplaces and channels</li>
+                            <li>Conducted UX audits and ran A/B tests to increase conversion rates</li>
+                            <li>Created weekly, monthly, and quarterly performance reports and forecasts for executive management</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <span class="tech-pill">Amazon</span>
+                            <span class="tech-pill">eBay</span>
+                            <span class="tech-pill">Allegro</span>
+                            <span class="tech-pill">Groupon</span>
+                            <span class="tech-pill">Product Feeds</span>
+                            <span class="tech-pill">A/B Testing</span>
+                        </div>
+                    </div>
+
+                    <!-- Freelance -->
+                    <div class="sub-role">
+                        <div class="sub-role-header">
+                            <div class="sub-role-title">Freelance Digital Marketing Specialist</div>
+                            <div class="sub-role-period">Feb 2018 &mdash; Nov 2019</div>
+                            <div class="sub-role-company">Self-Employed &middot; Gdansk</div>
+                        </div>
+                        <div class="sub-role-desc">Launched my marketing career as a freelancer upon returning from Australia, building a diverse client portfolio across home & decor, beauty, education, and sports.</div>
+                        <ul class="detail-list">
+                            <li>Marketing strategy advisory, social media audits, ad account audits, and UX reviews</li>
+                            <li>Managing Google Ads & Facebook Ads campaigns across multiple sectors</li>
+                            <li>Tailor-made analytics reports with Google Data Studio, GSuite, and Supermetrics</li>
+                            <li>Creating chatbots on Facebook Messenger via ManyChat & Chatfuel</li>
+                            <li>Setting up automations using Integromat (Make.com) and Zapier</li>
+                            <li>Live streaming setup and management during events</li>
+                            <li>Video and graphic content editing</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <span class="tech-pill">Google Ads</span>
+                            <span class="tech-pill">Meta Ads</span>
+                            <span class="tech-pill">Make.com</span>
+                            <span class="tech-pill">Zapier</span>
+                            <span class="tech-pill">Supermetrics</span>
+                            <span class="tech-pill">ManyChat</span>
+                        </div>
+                    </div>
+
+                    <!-- Psychosportica -->
+                    <div class="sub-role">
+                        <div class="sub-role-header">
+                            <div class="sub-role-title">E-Commerce & Marketing Specialist</div>
+                            <div class="sub-role-period">May 2018 &mdash; Nov 2018</div>
+                            <div class="sub-role-company">Psychosportica &middot; Sports Consulting Startup &middot; Part-time</div>
+                        </div>
+                        <div class="sub-role-desc">A 6-month contract at a consulting startup working with athletes, supporting marketing and sales activities.</div>
+                        <ul class="detail-list">
+                            <li>Creating promotional videos and running Facebook Live during conferences</li>
+                            <li>Managing digital ad campaigns (Facebook and Google Ads)</li>
+                            <li>Setting up the new website with an integrated e-commerce store</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <span class="tech-pill">Facebook Ads</span>
+                            <span class="tech-pill">Google Ads</span>
+                            <span class="tech-pill">E-commerce</span>
+                            <span class="tech-pill">Video Production</span>
+                        </div>
+                    </div>
+
+                    <div class="screenshot-area">
+                        <div class="icon">&#128247;</div>
+                        <div>Agency work / chatbot flow / Trend Home screenshots placeholder</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== AUSTRALIA ===== -->
+            <div class="tab-panel" id="panel-australia">
+                <div class="panel-inner">
+                    <div class="travel-hero">
+                        <div class="hero-greeting">// chapter: the adventure</div>
+                        <h1 class="travel-hero-title">Australia & Asia</h1>
+                        <p class="travel-hero-sub">In winter 2015, I gave up everything and flew to Australia. What followed was 2+ years of wild jobs, wilder landscapes, and a 9-month nonstop journey across two continents.</p>
+                    </div>
+
+                    <div class="travel-grid">
+                        <div class="travel-stat">
+                            <div class="travel-stat-val">2+ yrs</div>
+                            <div class="travel-stat-label">On the Road</div>
+                        </div>
+                        <div class="travel-stat">
+                            <div class="travel-stat-val">7+</div>
+                            <div class="travel-stat-label">Countries</div>
+                        </div>
+                        <div class="travel-stat">
+                            <div class="travel-stat-val">9 mo</div>
+                            <div class="travel-stat-label">Nonstop Journey</div>
+                        </div>
+                        <div class="travel-stat">
+                            <div class="travel-stat-val">4</div>
+                            <div class="travel-stat-label">Continents Visited</div>
+                        </div>
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-title">The Journey</span>
+                        <div class="section-line"></div>
+                    </div>
+
+                    <div class="travel-timeline-item">
+                        <div class="travel-dot"></div>
+                        <div>
+                            <div class="travel-title">Melbourne &mdash; Base Camp</div>
+                            <div class="travel-sub">Settled in Melbourne's vibrant culture. Worked many strange jobs, explored the legendary coffee scene, surfed the Gold Coast, and roadtripped with my future wife. The city became home base for Australian adventures.</div>
+                        </div>
+                    </div>
+
+                    <div class="travel-timeline-item">
+                        <div class="travel-dot"></div>
+                        <div>
+                            <div class="travel-title">Mango Picking &mdash; Far North Queensland</div>
+                            <div class="travel-sub">Mango picking season in the far northeast. Physically demanding work under extreme conditions in the outback. Hitchhiked and camped in the wild to get there. Learned resilience the hard way.</div>
+                        </div>
+                    </div>
+
+                    <div class="travel-timeline-item">
+                        <div class="travel-dot"></div>
+                        <div>
+                            <div class="travel-title">The Australian Desert &mdash; 4WD Crossing</div>
+                            <div class="travel-sub">Drove a 4WD through the Australian desert. Remote, vast, and unforgettable. TV installation, food deliveries, and every odd job in between funded the journey.</div>
+                        </div>
+                    </div>
+
+                    <div class="travel-timeline-item">
+                        <div class="travel-dot"></div>
+                        <div>
+                            <div class="travel-title">Indonesia &mdash; Climbing Active Volcanoes</div>
+                            <div class="travel-sub">The 9-month nonstop journey began. Climbed several active volcanoes in Indonesia, experiencing raw geological power up close.</div>
+                        </div>
+                    </div>
+
+                    <div class="travel-timeline-item">
+                        <div class="travel-dot"></div>
+                        <div>
+                            <div class="travel-title">Singapore &mdash; Drone Cinematography</div>
+                            <div class="travel-sub">Made drone videos capturing Singapore's futuristic skyline. Early experience in content creation and visual storytelling that later informed marketing work.</div>
+                        </div>
+                    </div>
+
+                    <div class="travel-timeline-item">
+                        <div class="travel-dot"></div>
+                        <div>
+                            <div class="travel-title">Japan &mdash; Working for Geisha</div>
+                            <div class="travel-sub">One of the most unique experiences: working for geisha in Japan. A cultural deep-dive into precision, ritual, and hospitality that no office could teach.</div>
+                        </div>
+                    </div>
+
+                    <div class="travel-timeline-item">
+                        <div class="travel-dot"></div>
+                        <div>
+                            <div class="travel-title">Philippines &mdash; Surviving a Typhoon</div>
+                            <div class="travel-sub">Survived a typhoon in the Philippines. A humbling experience that put everything in perspective and strengthened an already-tested sense of adaptability.</div>
+                        </div>
+                    </div>
+
+                    <div class="travel-timeline-item">
+                        <div class="travel-dot"></div>
+                        <div>
+                            <div class="travel-title">Vietnam &mdash; Motorcycle Crossing</div>
+                            <div class="travel-sub">Crossed the entire length of Vietnam on a motorcycle. From Saigon to Hanoi, through mountain passes and coastal roads. Freedom distilled into two wheels and open road.</div>
+                        </div>
+                    </div>
+
+                    <div class="travel-timeline-item">
+                        <div class="travel-dot"></div>
+                        <div>
+                            <div class="travel-title">Thailand &mdash; Buddhist Temples Trail</div>
+                            <div class="travel-sub">Explored a trail of Buddhist temples throughout Thailand. A reflective end to an epic chapter, documenting everything through blog posts and YouTube videos.</div>
+                        </div>
+                    </div>
+
+                    <div class="screenshot-area">
+                        <div class="icon">&#127758;</div>
+                        <div>Travel photos &amp; YouTube video stills placeholder</div>
+                        <div style="margin-top:4px; font-size:11px;">Add your best travel shots and video thumbnails here</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== MANPOWERGROUP & EARLY CAREER ===== -->
+            <div class="tab-panel" id="panel-manpower">
+                <div class="panel-inner">
+                    <div class="detail-header">
+                        <div class="detail-company-row">
+                            <div class="detail-logo">&#9673;</div>
+                            <div>
+                                <div class="detail-company-name">Early Career & HR Roots</div>
+                                <div class="detail-period">2011 &mdash; 2015</div>
+                            </div>
+                        </div>
+                        <div class="detail-role-title">Where it all started &mdash; the manual processes that made me want to automate everything</div>
+                    </div>
+
+                    <!-- ManpowerGroup RPO -->
+                    <div class="sub-role">
+                        <div class="sub-role-header">
+                            <div class="sub-role-title">RPO International Recruiter</div>
+                            <div class="sub-role-period">Dec 2014 &mdash; Dec 2015</div>
+                            <div class="sub-role-company">ManpowerGroup Solutions &middot; Gdansk</div>
+                        </div>
+                        <div class="sub-role-desc">Managed recruitment for global enterprise clients including Duracell, United Nations World Food Programme, IBM, Exigy, Patheon, and Wordline. This role provided the foundational understanding of global HR operations that later fueled my automation work.</div>
+                        <ul class="detail-list">
+                            <li>Managed a portfolio of international recruiting assignments &mdash; sourcing candidates from 50+ countries using LinkedIn Advanced Search and boolean commands</li>
+                            <li>Supported hiring managers across the full recruitment lifecycle</li>
+                            <li>Screened, interviewed, and provided candidate recommendations for enterprise hiring managers</li>
+                            <li>Owned the total candidate experience across all touchpoints</li>
+                            <li>Executed reference checks and maintained accurate records in ATS</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <span class="tech-pill">RPO</span>
+                            <span class="tech-pill">LinkedIn Recruiter</span>
+                            <span class="tech-pill">Boolean Search</span>
+                            <span class="tech-pill">ATS</span>
+                            <span class="tech-pill">Duracell</span>
+                            <span class="tech-pill">UN WFP</span>
+                            <span class="tech-pill">IBM</span>
+                        </div>
+                    </div>
+
+                    <!-- IPK -->
+                    <div class="sub-role">
+                        <div class="sub-role-header">
+                            <div class="sub-role-title">Recruitment Consultant</div>
+                            <div class="sub-role-period">Aug 2014 &mdash; Nov 2014</div>
+                            <div class="sub-role-company">IPK Sp. z o.o. &middot; Executive Search &middot; Gdansk</div>
+                        </div>
+                        <div class="sub-role-desc">IPK is one of the first and oldest executive search recruitment agencies in Poland. Direct search for senior-level positions.</div>
+                        <ul class="detail-list">
+                            <li>Direct search and selection for senior positions across retail, automotive, chemical, and other industries</li>
+                            <li>Headhunting through cold calling and direct approach</li>
+                            <li>Market research, industry mapping, and Assessment Centre processes</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <span class="tech-pill">Executive Search</span>
+                            <span class="tech-pill">Headhunting</span>
+                            <span class="tech-pill">Assessment Centre</span>
+                        </div>
+                    </div>
+
+                    <!-- Intel / ManpowerGroup HR Admin -->
+                    <div class="sub-role">
+                        <div class="sub-role-header">
+                            <div class="sub-role-title">HR Administrator</div>
+                            <div class="sub-role-period">Nov 2013 &mdash; Jul 2014</div>
+                            <div class="sub-role-company">Intel (contracted by ManpowerGroup Solutions) &middot; Gdansk</div>
+                        </div>
+                        <div class="sub-role-desc">My first professional HR role after graduating &mdash; embedded in Intel's HR operations via ManpowerGroup.</div>
+                        <ul class="detail-list">
+                            <li>Phone-screened candidates for positions across the EMEA region</li>
+                            <li>Administered background checks and onboarding processes for new candidates</li>
+                            <li>Cooperated with hiring managers and HR practitioners on talent acquisition</li>
+                            <li>Managed communications for the Employee Referral Program</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <span class="tech-pill">Intel</span>
+                            <span class="tech-pill">EMEA Recruitment</span>
+                            <span class="tech-pill">Background Checks</span>
+                            <span class="tech-pill">ATS/HRIS</span>
+                        </div>
+                    </div>
+
+                    <!-- Transcom -->
+                    <div class="sub-role">
+                        <div class="sub-role-header">
+                            <div class="sub-role-title">Customer Service Representative</div>
+                            <div class="sub-role-period">Aug 2011 &mdash; May 2012</div>
+                            <div class="sub-role-company">Transcom &middot; Gdansk</div>
+                        </div>
+                        <div class="sub-role-desc">My very first professional role while still a university student. Customer-facing work that built communication skills, process discipline, and a deep understanding of what "the manual way" feels like &mdash; the spark for everything that came after.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== PROJECTS ===== -->
+            <div class="tab-panel" id="panel-projects">
+                <div class="panel-inner">
+                    <div class="hero-section" style="padding-bottom: 24px;">
+                        <div class="hero-greeting">// side quests & ventures</div>
+                        <h1 class="hero-name" style="font-size: 36px;">Projects</h1>
+                        <p class="hero-subtitle" style="font-size: 16px;">Products, tools, and experiments I've built or am building.</p>
+                    </div>
+
+                    <div class="projects-grid">
+                        <div class="project-card">
+                            <div class="project-card-header">
+                                <div class="project-icon" style="background: var(--teal-glow); color: var(--teal);">&#9670;</div>
+                                <div>
+                                    <div class="project-name">HireAds.pl</div>
+                                    <div class="project-type">Recruitment Automation Agency</div>
+                                </div>
+                            </div>
+                            <p class="project-desc">Full-service recruitment campaign platform for the Polish market. Clients purchase campaigns via Shopify, approve through Softr workflows, and campaigns launch automatically across social channels to reach passive candidates.</p>
+                            <a href="https://hireads.pl" target="_blank" class="project-link">Visit hireads.pl &rarr;</a>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="project-card-header">
+                                <div class="project-icon" style="background: var(--amber-dim); color: var(--amber);">&#9883;</div>
+                                <div>
+                                    <div class="project-name">HireAds.io</div>
+                                    <div class="project-type">International Expansion</div>
+                                </div>
+                            </div>
+                            <p class="project-desc">The international-facing version of HireAds, designed for the global recruitment market. Bringing Polish recruitment automation expertise to English-speaking markets.</p>
+                            <a href="https://hireads.io" target="_blank" class="project-link">Visit hireads.io &rarr;</a>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="project-card-header">
+                                <div class="project-icon" style="background: var(--pink-dim); color: var(--pink);">&#9679;</div>
+                                <div>
+                                    <div class="project-name">Kidsy.pl</div>
+                                    <div class="project-type">AI-Powered Kids Activity Marketplace</div>
+                                </div>
+                            </div>
+                            <p class="project-desc">600+ local kids' activities in Gdansk. n8n orchestration with LLMs and Google Places API for automated data enrichment and SEO content generation.</p>
+                            <a href="https://kidsy.pl" target="_blank" class="project-link">Visit kidsy.pl &rarr;</a>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="project-card-header">
+                                <div class="project-icon" style="background: var(--blue-dim); color: var(--blue);">&#9632;</div>
+                                <div>
+                                    <div class="project-name">High Point Gallery</div>
+                                    <div class="project-type">Art Gallery Website</div>
+                                </div>
+                            </div>
+                            <p class="project-desc">Website for High Point Gallery &mdash; a curated art space. Gallery management, artist profiles, and exhibition scheduling.</p>
+                            <a href="https://highpointgallery.com" target="_blank" class="project-link">Visit highpointgallery.com &rarr;</a>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="project-card-header">
+                                <div class="project-icon" style="background: var(--purple-dim); color: var(--purple);">&#9650;</div>
+                                <div>
+                                    <div class="project-name">E-Commerce Analyzer</div>
+                                    <div class="project-type">Analytics Tool</div>
+                                </div>
+                            </div>
+                            <p class="project-desc">Custom analytics tool aggregating data from multiple ad platforms and marketplaces to provide unified ROI insights and optimization recommendations.</p>
+                            <span class="project-link">Internal Tool</span>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="project-card-header">
+                                <div class="project-icon" style="background: var(--teal-glow); color: var(--teal);">&#9883;</div>
+                                <div>
+                                    <div class="project-name">FinDash</div>
+                                    <div class="project-type">Financial Dashboard</div>
+                                </div>
+                            </div>
+                            <p class="project-desc">Personal financial analytics dashboard for tracking investments, crypto portfolios, and market trends. Unified visibility across accounts and asset classes.</p>
+                            <span class="project-link">Personal Project</span>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="project-card-header">
+                                <div class="project-icon" style="background: var(--amber-dim); color: var(--amber);">&#9670;</div>
+                                <div>
+                                    <div class="project-name">Dietary Chatbot</div>
+                                    <div class="project-type">Bootstrapped Product</div>
+                                </div>
+                            </div>
+                            <p class="project-desc">Designed and built a bootstrapped dietary chatbot that grew to 4K+ users in the first year. An early experiment in conversational AI and product-led growth.</p>
+                            <span class="project-link">Past Project &middot; 4K+ Users</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== CONTACT ===== -->
+            <div class="tab-panel" id="panel-contact">
+                <div class="panel-inner">
+                    <div class="hero-section" style="padding-bottom: 24px;">
+                        <div class="hero-greeting">// let's connect</div>
+                        <h1 class="hero-name" style="font-size: 36px;">Contact & Info</h1>
+                        <p class="hero-subtitle" style="font-size: 16px;">Open to roles in automation, AI, analytics, growth, PPC, and ad platform integrations. Lived in Poland, Belgium, Australia & Spain.</p>
+                    </div>
+
+                    <div class="contact-grid">
+                        <a href="mailto:michalmguzik@gmail.com" class="contact-card">
+                            <div class="contact-icon">&#9993;</div>
+                            <div>
+                                <div class="contact-label">Email</div>
+                                <div class="contact-value">michalmguzik@gmail.com</div>
+                            </div>
+                        </a>
+                        <a href="tel:+48508429856" class="contact-card">
+                            <div class="contact-icon">&#9742;</div>
+                            <div>
+                                <div class="contact-label">Phone</div>
+                                <div class="contact-value">+48 508 429 856</div>
+                            </div>
+                        </a>
+                        <a href="https://www.linkedin.com/in/michalguzik1/" target="_blank" class="contact-card">
+                            <div class="contact-icon">&#128100;</div>
+                            <div>
+                                <div class="contact-label">LinkedIn</div>
+                                <div class="contact-value">linkedin.com/in/michalguzik1</div>
+                            </div>
+                        </a>
+                        <a href="https://hireads.pl" target="_blank" class="contact-card">
+                            <div class="contact-icon">&#9670;</div>
+                            <div>
+                                <div class="contact-label">Location</div>
+                                <div class="contact-value">Gdansk, Poland</div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-title">Technical Toolkit</span>
+                        <div class="section-line"></div>
+                    </div>
+
+                    <div class="skills-section">
+                        <div class="skill-category">
+                            <div class="skill-cat-title">Integrations & No-Code</div>
+                            <div class="skill-pills">
+                                <span class="skill-pill">n8n</span><span class="skill-pill">Zapier</span><span class="skill-pill">Make.com</span><span class="skill-pill">IFTTT</span><span class="skill-pill">Bubble</span><span class="skill-pill">ManyChat</span><span class="skill-pill">Chatfuel</span><span class="skill-pill">Airtable</span><span class="skill-pill">WordPress</span><span class="skill-pill">Shopify</span><span class="skill-pill">Softr</span><span class="skill-pill">Notion</span><span class="skill-pill">Supermetrics</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <div class="skill-cat-title">Artificial Intelligence</div>
+                            <div class="skill-pills">
+                                <span class="skill-pill">ChatGPT / GPT-4 API</span><span class="skill-pill">Claude</span><span class="skill-pill">Grok</span><span class="skill-pill">LLM Orchestration</span><span class="skill-pill">PhantomBuster</span><span class="skill-pill">ElevenLabs</span><span class="skill-pill">LLaMA</span><span class="skill-pill">Jina</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <div class="skill-cat-title">Marketing & Analytics</div>
+                            <div class="skill-pills">
+                                <span class="skill-pill">Google Ads</span><span class="skill-pill">Meta Ads</span><span class="skill-pill">LinkedIn Ads</span><span class="skill-pill">TikTok Ads</span><span class="skill-pill">Pinterest Ads</span><span class="skill-pill">GA4</span><span class="skill-pill">GTM</span><span class="skill-pill">Search Console</span><span class="skill-pill">Looker Studio (Expert)</span><span class="skill-pill">Hotjar</span><span class="skill-pill">Clarity</span><span class="skill-pill">SQL</span><span class="skill-pill">Windsor.ai</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <div class="skill-cat-title">Creative & Content</div>
+                            <div class="skill-pills">
+                                <span class="skill-pill">Canva</span><span class="skill-pill">ElevenLabs</span><span class="skill-pill">Runway</span><span class="skill-pill">Later.com</span><span class="skill-pill">Video Editing</span><span class="skill-pill">Drone Videography</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <div class="skill-cat-title">Systems & Architecture</div>
+                            <div class="skill-pills">
+                                <span class="skill-pill">REST APIs</span><span class="skill-pill">XML/JSON Feeds</span><span class="skill-pill">ATS/HRIS Integrations</span><span class="skill-pill">Google Apps Script</span><span class="skill-pill">Webhooks</span><span class="skill-pill">Product Feed Management</span>
+                            </div>
+                        </div>
+                        <div class="skill-category">
+                            <div class="skill-cat-title">E-Commerce & Marketplaces</div>
+                            <div class="skill-pills">
+                                <span class="skill-pill">Shopify</span><span class="skill-pill">Amazon (Multi-Market)</span><span class="skill-pill">eBay</span><span class="skill-pill">Allegro</span><span class="skill-pill">Groupon</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-title">Languages</span>
+                        <div class="section-line"></div>
+                    </div>
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <div class="info-card-title">Polish</div>
+                            <div class="lang-bar-container"><div class="lang-bar"><div class="lang-bar-fill" style="width:100%"></div></div><div class="lang-level">Native</div></div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-title">English</div>
+                            <div class="lang-bar-container"><div class="lang-bar"><div class="lang-bar-fill" style="width:92%"></div></div><div class="lang-level">C1 / TOEFL</div></div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-title">Spanish</div>
+                            <div class="lang-bar-container"><div class="lang-bar"><div class="lang-bar-fill" style="width:25%"></div></div><div class="lang-level">Basic</div></div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-title">German</div>
+                            <div class="lang-bar-container"><div class="lang-bar"><div class="lang-bar-fill" style="width:18%"></div></div><div class="lang-level">Elementary</div></div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-title">Russian</div>
+                            <div class="lang-bar-container"><div class="lang-bar"><div class="lang-bar-fill" style="width:22%"></div></div><div class="lang-level">Limited</div></div>
+                        </div>
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-title">Interests</span>
+                        <div class="section-line"></div>
+                    </div>
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <div class="info-card-title">Finance & Cryptocurrencies</div>
+                            <div class="info-card-sub">Tracking market trends and decentralized finance</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-title">Geopolitics</div>
+                            <div class="info-card-sub">Staying current on global shifts and international relations</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-title">The Canary Islands</div>
+                            <div class="info-card-sub">Favorite destination &mdash; owns a summer house there</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-title">DIY Projects</div>
+                            <div class="info-card-sub">Currently building a custom camper van from a FIAT SCUDO</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-title">Dogs</div>
+                            <div class="info-card-sub">Proud dog owner and animal companion advocate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<!-- Command Palette -->
+<div class="cmd-palette-overlay" id="cmdPalette">
+    <div class="cmd-palette">
+        <div class="cmd-input-wrap">
+            <input type="text" class="cmd-input" id="cmdInput" placeholder="Search tabs, skills, projects..." autocomplete="off">
+        </div>
+        <div class="cmd-results" id="cmdResults"></div>
+    </div>
+</div>
+
+<script>
+    const navItems = document.querySelectorAll('.nav-item');
+    const panels = document.querySelectorAll('.tab-panel');
+    const topbarTitle = document.getElementById('topbarTitle');
+    const topbarBreadcrumb = document.getElementById('topbarBreadcrumb');
+    const contentScroll = document.querySelector('.content-scroll');
+
+    const tabMeta = {
+        overview:  { icon: '&equiv;', title: 'Home', path: 'michal.guzik/overview' },
+        adventure: { icon: '&#9670;', title: 'Adventure & HireAds', path: 'michal.guzik/adventure-hireads' },
+        kidsy:     { icon: '&#9679;', title: 'Kidsy.pl', path: 'michal.guzik/kidsy' },
+        dryg:      { icon: '&#9650;', title: 'Grupa Pracuj', path: 'michal.guzik/grupa-pracuj' },
+        yetiz:     { icon: '&#9632;', title: 'Yetiz & Freelance', path: 'michal.guzik/yetiz-freelance' },
+        australia: { icon: '&#10038;', title: 'Australia & Asia', path: 'michal.guzik/australia' },
+        manpower:  { icon: '&#9673;', title: 'Early Career', path: 'michal.guzik/early-career' },
+        projects:  { icon: '&#9883;', title: 'Projects', path: 'michal.guzik/projects' },
+        contact:   { icon: '&#9993;', title: 'Contact & Info', path: 'michal.guzik/contact' },
+    };
+
+    function switchTab(tabId) {
+        navItems.forEach(n => n.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        const navEl = document.querySelector(`.nav-item[data-tab="${tabId}"]`);
+        const panelEl = document.getElementById(`panel-${tabId}`);
+        if (navEl) navEl.classList.add('active');
+        if (panelEl) { panelEl.classList.add('active'); panelEl.style.animation = 'none'; panelEl.offsetHeight; panelEl.style.animation = ''; }
+        const meta = tabMeta[tabId] || tabMeta.overview;
+        topbarTitle.innerHTML = `<span>${meta.icon}</span> ${meta.title}`;
+        topbarBreadcrumb.textContent = meta.path;
+        contentScroll.scrollTop = 0;
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('mobileOverlay').classList.remove('visible');
+        history.replaceState(null, '', `#${tabId}`);
+    }
+
+    navItems.forEach(item => { item.addEventListener('click', () => switchTab(item.dataset.tab)); });
+    document.querySelectorAll('.timeline-card[data-goto]').forEach(card => { card.addEventListener('click', () => switchTab(card.dataset.goto)); });
+
+    document.getElementById('hamburger').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('open');
+        document.getElementById('mobileOverlay').classList.toggle('visible');
+    });
+    document.getElementById('mobileOverlay').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('mobileOverlay').classList.remove('visible');
+    });
+
+    // Command Palette
+    const cmdPalette = document.getElementById('cmdPalette');
+    const cmdInput = document.getElementById('cmdInput');
+    const cmdResults = document.getElementById('cmdResults');
+    const searchItems = Object.entries(tabMeta).map(([id, m]) => ({ id, title: m.title, icon: m.icon, path: m.path }));
+
+    function openCmd() { cmdPalette.classList.add('visible'); cmdInput.value = ''; renderCmdResults(''); setTimeout(() => cmdInput.focus(), 50); }
+    function closeCmd() { cmdPalette.classList.remove('visible'); }
+
+    function renderCmdResults(query) {
+        const q = query.toLowerCase();
+        const filtered = q ? searchItems.filter(i => i.title.toLowerCase().includes(q) || i.path.toLowerCase().includes(q)) : searchItems;
+        cmdResults.innerHTML = filtered.map((item, i) => `<div class="cmd-result-item ${i === 0 ? 'selected' : ''}" data-tab="${item.id}"><span class="cmd-result-icon">${item.icon}</span><span>${item.title}</span></div>`).join('');
+        cmdResults.querySelectorAll('.cmd-result-item').forEach(el => { el.addEventListener('click', () => { switchTab(el.dataset.tab); closeCmd(); }); });
+    }
+
+    cmdInput.addEventListener('input', (e) => renderCmdResults(e.target.value));
+    cmdInput.addEventListener('keydown', (e) => {
+        const items = cmdResults.querySelectorAll('.cmd-result-item');
+        const current = cmdResults.querySelector('.cmd-result-item.selected');
+        const idx = Array.from(items).indexOf(current);
+        if (e.key === 'ArrowDown') { e.preventDefault(); if (current) current.classList.remove('selected'); const next = items[Math.min(idx + 1, items.length - 1)]; if (next) next.classList.add('selected'); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); if (current) current.classList.remove('selected'); const prev = items[Math.max(idx - 1, 0)]; if (prev) prev.classList.add('selected'); }
+        else if (e.key === 'Enter') { e.preventDefault(); if (current) { switchTab(current.dataset.tab); closeCmd(); } }
+        else if (e.key === 'Escape') { closeCmd(); }
+    });
+
+    document.getElementById('searchHint').addEventListener('click', openCmd);
+    cmdPalette.addEventListener('click', (e) => { if (e.target === cmdPalette) closeCmd(); });
+    document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); cmdPalette.classList.contains('visible') ? closeCmd() : openCmd(); }
+        if (e.key === 'Escape' && cmdPalette.classList.contains('visible')) closeCmd();
+    });
+
+    const hash = window.location.hash.slice(1);
+    if (hash && tabMeta[hash]) switchTab(hash);
+</script>
+</body>
+</html>
