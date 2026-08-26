@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Michal Guzik | Automation Architect & Growth Engineer</title>
+    <title>Michał Guzik | Automation Architect & Growth Engineer</title>
     <meta name="description" content="HR Tech & Automation Architect. Building systems at the intersection of HR, Marketing, and AI. 12+ years, 3M+ PLN ad spend, 30+ countries.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,7 +69,9 @@
             background: linear-gradient(135deg, var(--teal), var(--teal-dim));
             display: flex; align-items: center; justify-content: center;
             font-weight: 800; font-size: 16px; color: var(--bg-primary); flex-shrink: 0;
+            overflow: hidden;
         }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
         .sidebar-name { font-weight: 700; font-size: 15px; color: var(--text-primary); line-height: 1.2; }
         .sidebar-tagline { font-size: 11px; color: var(--text-muted); font-weight: 500; letter-spacing: 0.3px; text-transform: uppercase; }
         .status-indicator {
@@ -234,6 +236,12 @@
             font-size: 13px; margin: 24px 0;
         }
         .screenshot-area .icon { font-size: 32px; margin-bottom: 12px; }
+        .screenshot-img {
+            display: block; border: 1px solid var(--border); border-radius: 12px;
+            overflow: hidden; margin: 24px 0; transition: border-color var(--transition-fast);
+        }
+        .screenshot-img:hover { border-color: var(--teal); }
+        .screenshot-img img { width: 100%; display: block; }
 
         /* BULLET LIST */
         .detail-list { list-style: none; padding: 0; margin: 16px 0 24px; }
@@ -302,6 +310,36 @@
             transition: gap var(--transition-fast);
         }
         .project-link:hover { gap: 8px; }
+
+        /* RECENT BUILDS (richer project cards) */
+        .build-list { display: flex; flex-direction: column; gap: 16px; margin: 24px 0 32px; }
+        .build-card {
+            background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 14px;
+            padding: 24px; transition: border-color var(--transition-fast);
+        }
+        .build-card:hover { border-color: var(--border-light); }
+        .build-card-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+        .build-icon {
+            width: 44px; height: 44px; border-radius: 12px; display: flex;
+            align-items: center; justify-content: center; font-size: 19px; flex-shrink: 0;
+        }
+        .build-name { font-weight: 700; font-size: 16px; }
+        .build-tagline { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-top: 2px; }
+        .build-time-badge {
+            margin-left: auto; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600;
+            font-family: 'JetBrains Mono', monospace; background: var(--teal-glow); color: var(--teal);
+            white-space: nowrap; align-self: flex-start;
+        }
+        .build-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.65; margin-bottom: 4px; }
+        .build-status-note {
+            font-size: 12px; color: var(--amber); font-weight: 500; margin-top: 14px; line-height: 1.6;
+        }
+        .build-links { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+        .build-screenshot {
+            background: var(--bg-tertiary); border: 1px dashed var(--border-light);
+            border-radius: 10px; padding: 20px; text-align: center; color: var(--text-muted);
+            font-size: 12px; margin-top: 16px;
+        }
 
         /* CONTACT */
         .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 32px 0; }
@@ -412,10 +450,10 @@
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="sidebar-identity">
-                <div class="avatar">MG</div>
+                <div class="avatar"><img src="assets/photo.png" alt="Michał Guzik" onerror="this.parentElement.textContent='MG'"></div>
                 <div>
-                    <div class="sidebar-name">Michal Guzik</div>
-                    <div class="sidebar-tagline">Automation Architect</div>
+                    <div class="sidebar-name">Michał Guzik</div>
+                    <div class="sidebar-tagline">Growth Automation Architect</div>
                 </div>
             </div>
             <div class="status-indicator">
@@ -505,9 +543,9 @@
                 <div class="panel-inner">
                     <div class="hero-section">
                         <div class="hero-greeting">// hello world</div>
-                        <h1 class="hero-name">Michal Guzik</h1>
+                        <h1 class="hero-name">Michał Guzik</h1>
                         <p class="hero-subtitle">
-                            I build <strong>automated engines</strong> at the intersection of HR, Marketing & AI. From international recruitment to full-stack automation platforms &mdash; I turn manual processes into scalable, intelligent systems.
+                            T-shaped digital marketer who builds <strong>automated engines</strong> at the intersection of HR, Marketing & AI. 30+ companies across e-commerce, job boards, recruitment, real estate, finance, SaaS and more &mdash; turning manual processes into scalable, intelligent systems.
                         </p>
                         <div class="hero-tags">
                             <span class="hero-tag">Automation Architecture</span>
@@ -528,16 +566,16 @@
                             <div class="stat-label">Years in Tech & HR</div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-value">3M+</div>
-                            <div class="stat-label">PLN Total Ad Spend</div>
+                            <div class="stat-value">3.5M+</div>
+                            <div class="stat-label">PLN Yearly Ad Budget (dryg)</div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-value">80K</div>
-                            <div class="stat-label">Users Acquired (dryg.pl)</div>
+                            <div class="stat-value">200K</div>
+                            <div class="stat-label">Monthly Visitors Built</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-value">30+</div>
-                            <div class="stat-label">Countries Visited</div>
+                            <div class="stat-label">Countries &middot; 4 Continents</div>
                         </div>
                     </div>
 
@@ -560,7 +598,7 @@
                         <div class="tl-arrow">&rarr;</div>
                     </div>
                     <div class="timeline-card" data-goto="kidsy">
-                        <div class="tl-logo">&#9679;</div>
+                        <div class="tl-logo" style="overflow:hidden; padding:0;"><img src="assets/kidsy-logo.jpg" alt="Kidsy.pl logo" style="width:100%; height:100%; object-fit:cover;"></div>
                         <div class="tl-info">
                             <div class="tl-role">Co-Founder & Tech Lead</div>
                             <div class="tl-company">Kidsy.pl</div>
@@ -569,7 +607,7 @@
                         <div class="tl-arrow">&rarr;</div>
                     </div>
                     <div class="timeline-card" data-goto="dryg">
-                        <div class="tl-logo">&#9650;</div>
+                        <div class="tl-logo" style="overflow:hidden; padding:0;"><img src="assets/grupapracuj-logo.png" alt="Grupa Pracuj logo" style="width:100%; height:100%; object-fit:cover;"></div>
                         <div class="tl-info">
                             <div class="tl-role">Growth Manager</div>
                             <div class="tl-company">dryg.pl &middot; Grupa Pracuj</div>
@@ -610,12 +648,13 @@
                         <div class="section-line"></div>
                     </div>
                     <div class="info-card" style="margin-bottom: 12px;">
-                        <div class="info-card-title">MA in Industrial & Organizational Psychology</div>
+                        <div class="info-card-title">MA in Psychology &mdash; Vocational & Multicultural</div>
                         <div class="info-card-sub">University of Gdansk &middot; 2009 - 2014</div>
+                        <div class="info-card-sub" style="margin-top:4px; font-style:italic; color:var(--text-muted);">Thesis: "Personality traits of entrepreneurs and their effects on business effectiveness"</div>
                     </div>
                     <div class="info-card" style="margin-bottom: 12px;">
-                        <div class="info-card-title">Psychology (Exchange)</div>
-                        <div class="info-card-sub">University of Leuven, Belgium &middot; 2013</div>
+                        <div class="info-card-title">Psychology (Erasmus Exchange)</div>
+                        <div class="info-card-sub">KU Leuven University, Belgium &middot; 2013</div>
                     </div>
 
                     <div class="section-header">
@@ -680,7 +719,7 @@
 
                     <!-- HireAds -->
                     <div class="section-header">
-                        <span class="section-title">hireads.pl &mdash; Recruitment Automation Platform</span>
+                        <span class="section-title"><a href="https://hireads.pl" target="_blank" style="color:inherit; text-decoration:none;">hireads.pl &mdash; Recruitment Automation Platform</a></span>
                         <div class="section-line"></div>
                     </div>
 
@@ -726,14 +765,13 @@
                         </div>
                     </div>
 
-                    <div class="screenshot-area">
-                        <div class="icon">&#128247;</div>
-                        <div>HireAds platform screenshot placeholder</div>
-                    </div>
+                    <a href="https://hireads.pl" target="_blank" class="screenshot-img">
+                        <img src="assets/hireads-screenshot.webp" alt="HireAds.pl homepage screenshot">
+                    </a>
 
                     <!-- Softgarden -->
                     <div class="section-header">
-                        <span class="section-title">softgarden.io &mdash; Social Media Campaign Automation</span>
+                        <span class="section-title"><a href="https://softgarden.io" target="_blank" style="color:inherit; text-decoration:none;">softgarden.io &mdash; Social Media Campaign Automation</a></span>
                         <div class="section-line"></div>
                     </div>
 
@@ -762,6 +800,9 @@
                                 <span class="tech-pill">LinkedIn API</span>
                                 <span class="tech-pill">TikTok API</span>
                                 <span class="tech-pill">YouTube API</span>
+                                <span class="tech-pill">Snapchat API</span>
+                                <span class="tech-pill">Reddit API</span>
+                                <span class="tech-pill">Google Ads API</span>
                                 <span class="tech-pill">Zapier</span>
                                 <span class="tech-pill">Slack</span>
                             </div>
@@ -771,20 +812,20 @@
                                 Metrics & Reporting Automation
                                 <span class="acc-badge data">DATA</span>
                             </div>
-                            <p class="acc-text">Built automated campaign performance reporting using Windsor.ai piped into Google Sheets, with Slack notifications keeping campaign managers informed of KPIs and anomalies in real-time.</p>
+                            <p class="acc-text">Built automated campaign performance reporting using Windsor.ai piped into Google Sheets, with Slack notifications keeping campaign managers informed of KPIs and anomalies in real-time. For MVP clients, reporting runs through Google Data Studio instead &mdash; a lighter, faster-to-deploy dashboard for smaller accounts.</p>
                             <div class="tech-stack">
                                 <span class="tech-pill">Windsor.ai</span>
                                 <span class="tech-pill">Google Sheets</span>
+                                <span class="tech-pill">Google Data Studio</span>
                                 <span class="tech-pill">Slack API</span>
                                 <span class="tech-pill">Zapier</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="screenshot-area">
-                        <div class="icon">&#128247;</div>
-                        <div>Softgarden dashboard / workflow screenshot placeholder</div>
-                    </div>
+                    <a href="https://softgarden.io" target="_blank" class="screenshot-img">
+                        <img src="assets/softgarden-screenshot.png" alt="Softgarden campaign booking dashboard screenshot">
+                    </a>
                 </div>
             </div>
 
@@ -793,9 +834,9 @@
                 <div class="panel-inner">
                     <div class="detail-header">
                         <div class="detail-company-row">
-                            <div class="detail-logo">&#9679;</div>
+                            <div class="detail-logo" style="overflow:hidden; padding:0;"><img src="assets/kidsy-logo.jpg" alt="Kidsy.pl logo" style="width:100%; height:100%; object-fit:cover;"></div>
                             <div>
-                                <div class="detail-company-name">Kidsy.pl</div>
+                                <div class="detail-company-name"><a href="https://kidsy.pl" target="_blank" style="color:inherit; text-decoration:none;">Kidsy.pl</a></div>
                                 <div class="detail-period">May 2025 &mdash; Present</div>
                             </div>
                         </div>
@@ -849,7 +890,7 @@
                 <div class="panel-inner">
                     <div class="detail-header">
                         <div class="detail-company-row">
-                            <div class="detail-logo">&#9650;</div>
+                            <div class="detail-logo" style="overflow:hidden; padding:0;"><img src="assets/grupapracuj-logo.png" alt="Grupa Pracuj logo" style="width:100%; height:100%; object-fit:cover;"></div>
                             <div>
                                 <div class="detail-company-name">Grupa Pracuj</div>
                                 <div class="detail-period">May 2021 &mdash; Feb 2023 &middot; 1 yr 10 mo</div>
@@ -859,26 +900,28 @@
                     </div>
 
                     <p class="detail-desc">
-                        Grupa Pracuj is Poland's largest HR tech company, operating Pracuj.pl &mdash; the #1 job board. I was part of the management team for dryg.pl, a greenfield blue-collar job board launched under the Grupa Pracuj umbrella. Responsible for launch, growth marketing, team building, and the analytics infrastructure that connected every PLN spent to user conversion.
+                        Grupa Pracuj is Poland's largest HR tech company, operating Pracuj.pl &mdash; the #1 job board. I was part of the management team for dryg.pl, a greenfield blue-collar job board launched under the Grupa Pracuj umbrella. In just 18 months I built a steady stream of <strong style="color:var(--teal)">150-200K monthly visitors</strong>, registered <strong style="color:var(--teal)">80K+ users</strong>, got <strong style="color:var(--teal)">18K+ job ads</strong> posted, and received <strong style="color:var(--teal)">300K+ applications</strong>. At the end of 2022, dryg.pl was acquired and incorporated into pracuj.pl (the leading brand of Grupa Pracuj).
                     </p>
 
                     <div class="accomplishments-grid">
                         <div class="accomplishment-card">
                             <div class="acc-title">Go-To-Market & Launch <span class="acc-badge growth">GROWTH</span></div>
-                            <p class="acc-text">Executed the GTM strategy for the June 2021 launch. Established a full mix of traffic acquisition channels: PPC, marketing automation, SEO, social media, and partnerships. Achieved 80K registered users within the first 16 months.</p>
+                            <p class="acc-text">Prepared and executed the GTM strategy for the June 2021 launch, including a large outdoor campaign and setting up initial traffic channels (launch budget: 1.5M+ PLN). Established a full mix of acquisition channels: PPC, marketing automation, SEO, social media, partnerships. Organized 3 major outdoor marketing campaigns. Achieved 80K registered users within 16 months.</p>
                             <div class="tech-stack">
                                 <span class="tech-pill">Growth Strategy</span>
                                 <span class="tech-pill">Go-to-Market</span>
-                                <span class="tech-pill">User Acquisition</span>
+                                <span class="tech-pill">Outdoor Campaigns</span>
+                                <span class="tech-pill">1.5M+ PLN Launch</span>
                             </div>
                         </div>
                         <div class="accomplishment-card">
                             <div class="acc-title">Team & Budget Ownership <span class="acc-badge leadership">LEADERSHIP</span></div>
-                            <p class="acc-text">Recruited, trained, and managed a team of 4 specialists covering PPC, analytics, social media, and content creation. Managed yearly marketing budgets. Built relationships with external agencies and oversaw large-scale outdoor campaigns. Presented yearly results to the board of directors of Grupa Pracuj.</p>
+                            <p class="acc-text">Recruited, trained, and managed a team of 4 specialists covering PPC, analytics, social media, and content creation. Managed yearly marketing budgets of 3.5M+ PLN. Built relationships with external agencies and oversaw large-scale outdoor campaigns. Presented yearly results and achievements to the board of directors of Grupa Pracuj.</p>
                             <div class="tech-stack">
-                                <span class="tech-pill">Team Management</span>
-                                <span class="tech-pill">Budget Ownership</span>
+                                <span class="tech-pill">Team of 4</span>
+                                <span class="tech-pill">3.5M+ PLN/yr Budget</span>
                                 <span class="tech-pill">Board Presentations</span>
+                                <span class="tech-pill">Agency Relations</span>
                             </div>
                         </div>
                         <div class="accomplishment-card">
@@ -904,9 +947,8 @@
                         </div>
                     </div>
 
-                    <div class="screenshot-area">
-                        <div class="icon">&#128247;</div>
-                        <div>dryg.pl / analytics dashboard screenshot placeholder</div>
+                    <div class="screenshot-img">
+                        <img src="assets/dryg-screenshot.webp" alt="dryg.pl app screenshots">
                     </div>
                 </div>
             </div>
@@ -958,24 +1000,25 @@
                     <!-- Trend Home -->
                     <div class="sub-role">
                         <div class="sub-role-header">
-                            <div class="sub-role-title">Marketing Specialist</div>
+                            <div class="sub-role-title">E-Commerce Coordinator</div>
                             <div class="sub-role-period">Nov 2018 &mdash; Oct 2019</div>
-                            <div class="sub-role-company">Trend Home &middot; Polish Furniture Brand &middot; European Reach</div>
+                            <div class="sub-role-company">Trend Home &middot; Polish Furniture Brand &middot; European Market Reach</div>
                         </div>
-                        <div class="sub-role-desc">Led the marketing function at a Polish furniture brand selling across European markets via multiple marketplaces and direct channels.</div>
+                        <div class="sub-role-desc">Responsible for the growth of local and foreign sales through marketing activities at a Polish furniture brand with European reach.</div>
                         <ul class="detail-list">
-                            <li>Led a 4-person team covering digital campaigns, social media, content, marketplace listings, influencer relations, and website development</li>
-                            <li>Executed performance campaigns for Polish, British, and French markets</li>
-                            <li>Set up and managed sales across Amazon (GB, FR, DE, SP, IT), eBay (GB, FR, DE), Allegro (PL), Groupon (PL, GB, DE, FR)</li>
-                            <li>Configured product feeds for multiple marketplaces and channels</li>
-                            <li>Conducted UX audits and ran A/B tests to increase conversion rates</li>
-                            <li>Created weekly, monthly, and quarterly performance reports and forecasts for executive management</li>
+                            <li>Coordinated a 4-person team responsible for digital campaigns, social media, content creation, marketplace listings, influencer relations, and website development</li>
+                            <li>Opened new e-commerce sales channels (Amazon, eBay, Allegro, Groupon, Westwing) resulting in <strong style="color:var(--teal)">25% growth of the company's yearly revenue</strong></li>
+                            <li>Conducted UX audits and A/B tests which helped <strong style="color:var(--teal)">increase site conversions by 200%</strong></li>
+                            <li>Oversaw external digital marketing agencies in charge of remaining PPC channels</li>
+                            <li>Managed sales across Amazon (GB, FR, DE, SP, IT), eBay (GB, FR, DE), Allegro (PL), Groupon (PL, GB, DE, FR), Westwing</li>
+                            <li>Created weekly, monthly, and quarterly performance analysis, forecasts and predictions for executive management</li>
                         </ul>
                         <div class="tech-stack">
                             <span class="tech-pill">Amazon</span>
                             <span class="tech-pill">eBay</span>
                             <span class="tech-pill">Allegro</span>
                             <span class="tech-pill">Groupon</span>
+                            <span class="tech-pill">Westwing</span>
                             <span class="tech-pill">Product Feeds</span>
                             <span class="tech-pill">A/B Testing</span>
                         </div>
@@ -1017,7 +1060,7 @@
                         </div>
                         <div class="sub-role-desc">A 6-month contract at a consulting startup working with athletes, supporting marketing and sales activities.</div>
                         <ul class="detail-list">
-                            <li>Creating promotional videos and running Facebook Live during conferences</li>
+                            <li>Created promotional videos with drone equipment and ran Facebook Live during conferences</li>
                             <li>Managing digital ad campaigns (Facebook and Google Ads)</li>
                             <li>Setting up the new website with an integrated e-commerce store</li>
                         </ul>
@@ -1170,9 +1213,10 @@
                             <div class="sub-role-period">Dec 2014 &mdash; Dec 2015</div>
                             <div class="sub-role-company">ManpowerGroup Solutions &middot; Gdansk</div>
                         </div>
-                        <div class="sub-role-desc">Managed recruitment for global enterprise clients including Duracell, United Nations World Food Programme, IBM, Exigy, Patheon, and Wordline. This role provided the foundational understanding of global HR operations that later fueled my automation work.</div>
+                        <div class="sub-role-desc">Recruited internationally for clients such as Duracell, United Nations World Food Programme, IBM, Exigy, Patheon, and Wordline. Became an expert in LinkedIn sourcing tactics and helped train teams of recruiters in Poland and abroad.</div>
                         <ul class="detail-list">
                             <li>Managed a portfolio of international recruiting assignments &mdash; sourcing candidates from 50+ countries using LinkedIn Advanced Search and boolean commands</li>
+                            <li>Trained teams of recruiters in Poland and abroad on LinkedIn sourcing best practices</li>
                             <li>Supported hiring managers across the full recruitment lifecycle</li>
                             <li>Screened, interviewed, and provided candidate recommendations for enterprise hiring managers</li>
                             <li>Owned the total candidate experience across all touchpoints</li>
@@ -1238,7 +1282,7 @@
                             <div class="sub-role-period">Aug 2011 &mdash; May 2012</div>
                             <div class="sub-role-company">Transcom &middot; Gdansk</div>
                         </div>
-                        <div class="sub-role-desc">My very first professional role while still a university student. Customer-facing work that built communication skills, process discipline, and a deep understanding of what "the manual way" feels like &mdash; the spark for everything that came after.</div>
+                        <div class="sub-role-desc">My very first professional role while still a university student, working as a Customer Service Representative for one of the major telecommunication companies in Poland. Responsible for providing product information, solving technical problems, and answering billing/legal inquiries. Customer-facing work that built communication skills, process discipline, and a deep understanding of what "the manual way" feels like.</div>
                     </div>
                 </div>
             </div>
@@ -1252,79 +1296,131 @@
                         <p class="hero-subtitle" style="font-size: 16px;">Products, tools, and experiments I've built or am building.</p>
                     </div>
 
+                    <div class="section-header" style="margin-top: 8px;">
+                        <span class="section-title">Recent Builds &amp; Automations</span>
+                        <div class="section-line"></div>
+                    </div>
+
+                    <div class="build-list">
+                        <!-- Cold Outreach Pipeline -->
+                        <div class="build-card">
+                            <div class="build-card-header">
+                                <div class="build-icon" style="background: var(--amber-dim); color: var(--amber);">&#9993;</div>
+                                <div>
+                                    <div class="build-name">AI-Enriched Cold Outreach Pipeline</div>
+                                    <div class="build-tagline">HireAds &middot; Client Acquisition</div>
+                                </div>
+                                <div class="build-time-badge">2-day sprint &middot; Aug 2026</div>
+                            </div>
+                            <p class="build-desc">Built to generate qualified leads for HireAds among recruitment agencies and companies struggling to fill blue-collar and deficit roles &mdash; without resorting to generic spam. A Google Sheets lead database feeds Claude, which classifies each contact's email register, matches them to a verified case study backed by real CPL data, and drafts a full 4-step email sequence with A/B subject lines. A custom Python script then pushes the enriched segments into Instantly via its API, creating draft campaigns (mailbox routing, daily limits, subject-line A/B test) that stay paused for manual review before launch.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Instantly API v2</span>
+                                <span class="tech-pill">Python</span>
+                                <span class="tech-pill">Claude (Enrichment)</span>
+                                <span class="tech-pill">Google Sheets</span>
+                                <span class="tech-pill">CSV/XLSX Pipeline</span>
+                            </div>
+                            <div class="build-status-note">&#9679; 1,243 leads enriched, 232 campaign-ready across 10 segments &mdash; campaigns built, launch pending. No performance data yet.</div>
+                        </div>
+
+                        <!-- Triptracker.cc -->
+                        <div class="build-card">
+                            <div class="build-card-header">
+                                <div class="build-icon" style="background: var(--blue-dim); color: var(--blue);">&#9992;</div>
+                                <div>
+                                    <div class="build-name">Triptracker.cc</div>
+                                    <div class="build-tagline">Trip Planning &amp; Live-Sharing App</div>
+                                </div>
+                                <div class="build-time-badge">~6 days &middot; Aug 2026</div>
+                            </div>
+                            <p class="build-desc">Started as a personal tool to plan and run a self-organized Scotland Highlands cycling trip, then generalized into a full multi-trip product. Handles GPX/CSV route import with automatic day-stage splitting, live pace tracking against remaining distance and climb, per-stage hourly weather, and a dedicated inbound email address per trip that uses an LLM to parse forwarded booking confirmations into structured itinerary data for review. Supports 6 trip types (cycling, hiking, driving, kayaking, public transport, mixed), per-person packing/tasks/expenses, and a public read-only live-sharing link for people following along at home.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Supabase</span>
+                                <span class="tech-pill">Postgres + RLS</span>
+                                <span class="tech-pill">Cloudflare Workers</span>
+                                <span class="tech-pill">Groq LLM</span>
+                                <span class="tech-pill">Open-Meteo API</span>
+                                <span class="tech-pill">Vercel</span>
+                            </div>
+                            <div class="build-status-note">&#9679; Live now &middot; early access</div>
+                            <div class="build-links">
+                                <a href="https://triptracker.cc" target="_blank" class="project-link">Visit triptracker.cc &rarr;</a>
+                                <a href="https://triptracker.cc/live.html?t=c26dcdbd931c46f8804196172c1179b9" target="_blank" class="project-link">View a live demo trip &rarr;</a>
+                            </div>
+                        </div>
+
+                        <!-- YouTube Playlist Sorter -->
+                        <div class="build-card">
+                            <div class="build-card-header">
+                                <div class="build-icon" style="background: var(--pink-dim); color: var(--pink);">&#9654;</div>
+                                <div>
+                                    <div class="build-name">YouTube Playlist Sorter</div>
+                                    <div class="build-tagline">Personal Utility</div>
+                                </div>
+                                <div class="build-time-badge">Built in &lt;1 day</div>
+                            </div>
+                            <p class="build-desc">A personal travel channel's playlist mixed footage from a GoPro and two iPhones, uploaded out of recording order &mdash; something YouTube Studio can't fix, since it only sorts by upload time. Built a matching engine that scores each video against a local filename&rarr;timestamp map (exact filename, normalized filename, title/duration matches), flags anything ambiguous or duplicated for manual review instead of guessing, then computes the minimal set of playlist-reorder API calls needed to reach the target order &mdash; with automatic backups, a dry-run preview, and a verification pass at the end.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Python</span>
+                                <span class="tech-pill">FastAPI</span>
+                                <span class="tech-pill">YouTube Data API v3</span>
+                                <span class="tech-pill">OAuth2</span>
+                                <span class="tech-pill">pytest</span>
+                            </div>
+                            <div class="build-status-note">&#9679; 329 &rarr; 277 items after dedup, 267 reorder operations applied and verified against target order</div>
+                        </div>
+
+                        <!-- Claele -->
+                        <div class="build-card">
+                            <div class="build-card-header">
+                                <div class="build-icon" style="background: var(--purple-dim); color: var(--purple);">&#127908;</div>
+                                <div>
+                                    <div class="build-name">Claele</div>
+                                    <div class="build-tagline">Voice AI Agent with Memory</div>
+                                </div>
+                                <div class="build-time-badge">~3 days &middot; Jul 2026</div>
+                            </div>
+                            <p class="build-desc">An early step toward a bigger idea: a marketplace of personalized AI voice companions with real memory. Claele pairs an ElevenLabs Conversational AI voice agent (speech in/out, turn-taking) with Claude for reasoning, while n8n webhooks handle everything persistent &mdash; loading past conversation memories into the system prompt at session start, saving new ones mid-call, and running a post-call pass over the transcript to extract more. Supabase stores memories and user context; Firecrawl-backed search tools give it live web access for quick lookups and deeper research.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">ElevenLabs Conversational AI</span>
+                                <span class="tech-pill">Claude</span>
+                                <span class="tech-pill">n8n</span>
+                                <span class="tech-pill">Supabase</span>
+                                <span class="tech-pill">Firecrawl</span>
+                            </div>
+                            <div class="build-status-note">&#9679; Personal MVP &mdash; currently paused</div>
+                        </div>
+
+                        <!-- API Guard -->
+                        <div class="build-card">
+                            <div class="build-card-header">
+                                <div class="build-icon" style="background: var(--teal-glow); color: var(--teal);">&#128737;</div>
+                                <div>
+                                    <div class="build-name">API Guard</div>
+                                    <div class="build-tagline">Ad-Tech Integration Monitoring</div>
+                                </div>
+                                <div class="build-time-badge">2-day sprint &middot; Jul 2026</div>
+                            </div>
+                            <p class="build-desc">A client's Social Media Dashboard integration depends on 9 external APIs (Meta, Google Ads, TikTok, Snapchat, Reddit, Spotify, LinkedIn, OpenAI, ElevenLabs) that can change without warning. API Guard scrapes each platform's docs and changelogs weekly, hashes the content to detect changes, and sends any diff to Claude Haiku, which classifies it as breaking, deprecation, minor, or informational and scores its real impact against the client's actual integration &mdash; then routes alerts to Slack and email, filtered by severity.</p>
+                            <div class="tech-stack">
+                                <span class="tech-pill">Next.js</span>
+                                <span class="tech-pill">TypeScript</span>
+                                <span class="tech-pill">Prisma</span>
+                                <span class="tech-pill">PostgreSQL (Neon)</span>
+                                <span class="tech-pill">Claude Haiku</span>
+                                <span class="tech-pill">Jina Reader</span>
+                                <span class="tech-pill">Vercel Cron</span>
+                            </div>
+                            <div class="build-status-note">&#9679; 39 changes logged across 9 platforms since launch &mdash; caught Reddit's new conversion-pixel requirement, Meta's v26.0 release, and OpenAI's GPT-5.6 deprecations</div>
+                        </div>
+                    </div>
+
+                    <div class="section-header">
+                        <span class="section-title">Other Projects</span>
+                        <div class="section-line"></div>
+                    </div>
+
                     <div class="projects-grid">
-                        <div class="project-card">
-                            <div class="project-card-header">
-                                <div class="project-icon" style="background: var(--teal-glow); color: var(--teal);">&#9670;</div>
-                                <div>
-                                    <div class="project-name">HireAds.pl</div>
-                                    <div class="project-type">Recruitment Automation Agency</div>
-                                </div>
-                            </div>
-                            <p class="project-desc">Full-service recruitment campaign platform for the Polish market. Clients purchase campaigns via Shopify, approve through Softr workflows, and campaigns launch automatically across social channels to reach passive candidates.</p>
-                            <a href="https://hireads.pl" target="_blank" class="project-link">Visit hireads.pl &rarr;</a>
-                        </div>
-
-                        <div class="project-card">
-                            <div class="project-card-header">
-                                <div class="project-icon" style="background: var(--amber-dim); color: var(--amber);">&#9883;</div>
-                                <div>
-                                    <div class="project-name">HireAds.io</div>
-                                    <div class="project-type">International Expansion</div>
-                                </div>
-                            </div>
-                            <p class="project-desc">The international-facing version of HireAds, designed for the global recruitment market. Bringing Polish recruitment automation expertise to English-speaking markets.</p>
-                            <a href="https://hireads.io" target="_blank" class="project-link">Visit hireads.io &rarr;</a>
-                        </div>
-
-                        <div class="project-card">
-                            <div class="project-card-header">
-                                <div class="project-icon" style="background: var(--pink-dim); color: var(--pink);">&#9679;</div>
-                                <div>
-                                    <div class="project-name">Kidsy.pl</div>
-                                    <div class="project-type">AI-Powered Kids Activity Marketplace</div>
-                                </div>
-                            </div>
-                            <p class="project-desc">600+ local kids' activities in Gdansk. n8n orchestration with LLMs and Google Places API for automated data enrichment and SEO content generation.</p>
-                            <a href="https://kidsy.pl" target="_blank" class="project-link">Visit kidsy.pl &rarr;</a>
-                        </div>
-
-                        <div class="project-card">
-                            <div class="project-card-header">
-                                <div class="project-icon" style="background: var(--blue-dim); color: var(--blue);">&#9632;</div>
-                                <div>
-                                    <div class="project-name">High Point Gallery</div>
-                                    <div class="project-type">Art Gallery Website</div>
-                                </div>
-                            </div>
-                            <p class="project-desc">Website for High Point Gallery &mdash; a curated art space. Gallery management, artist profiles, and exhibition scheduling.</p>
-                            <a href="https://highpointgallery.com" target="_blank" class="project-link">Visit highpointgallery.com &rarr;</a>
-                        </div>
-
-                        <div class="project-card">
-                            <div class="project-card-header">
-                                <div class="project-icon" style="background: var(--purple-dim); color: var(--purple);">&#9650;</div>
-                                <div>
-                                    <div class="project-name">E-Commerce Analyzer</div>
-                                    <div class="project-type">Analytics Tool</div>
-                                </div>
-                            </div>
-                            <p class="project-desc">Custom analytics tool aggregating data from multiple ad platforms and marketplaces to provide unified ROI insights and optimization recommendations.</p>
-                            <span class="project-link">Internal Tool</span>
-                        </div>
-
-                        <div class="project-card">
-                            <div class="project-card-header">
-                                <div class="project-icon" style="background: var(--teal-glow); color: var(--teal);">&#9883;</div>
-                                <div>
-                                    <div class="project-name">FinDash</div>
-                                    <div class="project-type">Financial Dashboard</div>
-                                </div>
-                            </div>
-                            <p class="project-desc">Personal financial analytics dashboard for tracking investments, crypto portfolios, and market trends. Unified visibility across accounts and asset classes.</p>
-                            <span class="project-link">Personal Project</span>
-                        </div>
-
                         <div class="project-card">
                             <div class="project-card-header">
                                 <div class="project-icon" style="background: var(--amber-dim); color: var(--amber);">&#9670;</div>
@@ -1389,13 +1485,13 @@
                         <div class="skill-category">
                             <div class="skill-cat-title">Integrations & No-Code</div>
                             <div class="skill-pills">
-                                <span class="skill-pill">n8n</span><span class="skill-pill">Zapier</span><span class="skill-pill">Make.com</span><span class="skill-pill">IFTTT</span><span class="skill-pill">Bubble</span><span class="skill-pill">ManyChat</span><span class="skill-pill">Chatfuel</span><span class="skill-pill">Airtable</span><span class="skill-pill">WordPress</span><span class="skill-pill">Shopify</span><span class="skill-pill">Softr</span><span class="skill-pill">Notion</span><span class="skill-pill">Supermetrics</span>
+                                <span class="skill-pill">n8n</span><span class="skill-pill">Zapier</span><span class="skill-pill">Make.com</span><span class="skill-pill">IFTTT</span><span class="skill-pill">Bubble</span><span class="skill-pill">ManyChat</span><span class="skill-pill">Chatfuel</span><span class="skill-pill">Airtable</span><span class="skill-pill">WordPress</span><span class="skill-pill">Shopify</span><span class="skill-pill">Softr</span><span class="skill-pill">Notion</span><span class="skill-pill">Supermetrics</span><span class="skill-pill">Instantly</span>
                             </div>
                         </div>
                         <div class="skill-category">
                             <div class="skill-cat-title">Artificial Intelligence</div>
                             <div class="skill-pills">
-                                <span class="skill-pill">ChatGPT / GPT-4 API</span><span class="skill-pill">Claude</span><span class="skill-pill">Grok</span><span class="skill-pill">LLM Orchestration</span><span class="skill-pill">PhantomBuster</span><span class="skill-pill">ElevenLabs</span><span class="skill-pill">LLaMA</span><span class="skill-pill">Jina</span>
+                                <span class="skill-pill">ChatGPT / GPT-4 API</span><span class="skill-pill">Claude</span><span class="skill-pill">Grok</span><span class="skill-pill">LLM Orchestration</span><span class="skill-pill">PhantomBuster</span><span class="skill-pill">ElevenLabs</span><span class="skill-pill">LLaMA</span><span class="skill-pill">Jina</span><span class="skill-pill">Groq</span><span class="skill-pill">Firecrawl</span>
                             </div>
                         </div>
                         <div class="skill-category">
@@ -1413,13 +1509,13 @@
                         <div class="skill-category">
                             <div class="skill-cat-title">Systems & Architecture</div>
                             <div class="skill-pills">
-                                <span class="skill-pill">REST APIs</span><span class="skill-pill">XML/JSON Feeds</span><span class="skill-pill">ATS/HRIS Integrations</span><span class="skill-pill">Google Apps Script</span><span class="skill-pill">Webhooks</span><span class="skill-pill">Product Feed Management</span>
+                                <span class="skill-pill">REST APIs</span><span class="skill-pill">XML/JSON Feeds</span><span class="skill-pill">ATS/HRIS Integrations</span><span class="skill-pill">Google Apps Script</span><span class="skill-pill">Webhooks</span><span class="skill-pill">Product Feed Management</span><span class="skill-pill">Supabase</span><span class="skill-pill">Next.js</span><span class="skill-pill">PostgreSQL / Prisma</span><span class="skill-pill">Cloudflare Workers</span>
                             </div>
                         </div>
                         <div class="skill-category">
                             <div class="skill-cat-title">E-Commerce & Marketplaces</div>
                             <div class="skill-pills">
-                                <span class="skill-pill">Shopify</span><span class="skill-pill">Amazon (Multi-Market)</span><span class="skill-pill">eBay</span><span class="skill-pill">Allegro</span><span class="skill-pill">Groupon</span>
+                                <span class="skill-pill">Shopify</span><span class="skill-pill">Amazon (Multi-Market)</span><span class="skill-pill">eBay</span><span class="skill-pill">Allegro</span><span class="skill-pill">Groupon</span><span class="skill-pill">Westwing</span>
                             </div>
                         </div>
                     </div>
@@ -1435,19 +1531,19 @@
                         </div>
                         <div class="info-card">
                             <div class="info-card-title">English</div>
-                            <div class="lang-bar-container"><div class="lang-bar"><div class="lang-bar-fill" style="width:92%"></div></div><div class="lang-level">C1 / TOEFL</div></div>
+                            <div class="lang-bar-container"><div class="lang-bar"><div class="lang-bar-fill" style="width:95%"></div></div><div class="lang-level">C2</div></div>
                         </div>
                         <div class="info-card">
                             <div class="info-card-title">Spanish</div>
-                            <div class="lang-bar-container"><div class="lang-bar"><div class="lang-bar-fill" style="width:25%"></div></div><div class="lang-level">Basic</div></div>
-                        </div>
-                        <div class="info-card">
-                            <div class="info-card-title">German</div>
-                            <div class="lang-bar-container"><div class="lang-bar"><div class="lang-bar-fill" style="width:18%"></div></div><div class="lang-level">Elementary</div></div>
+                            <div class="lang-bar-container"><div class="lang-bar"><div class="lang-bar-fill" style="width:40%"></div></div><div class="lang-level">B1</div></div>
                         </div>
                         <div class="info-card">
                             <div class="info-card-title">Russian</div>
-                            <div class="lang-bar-container"><div class="lang-bar"><div class="lang-bar-fill" style="width:22%"></div></div><div class="lang-level">Limited</div></div>
+                            <div class="lang-bar-container"><div class="lang-bar"><div class="lang-bar-fill" style="width:25%"></div></div><div class="lang-level">A2</div></div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-title">German</div>
+                            <div class="lang-bar-container"><div class="lang-bar"><div class="lang-bar-fill" style="width:15%"></div></div><div class="lang-level">A1</div></div>
                         </div>
                     </div>
 
@@ -1467,6 +1563,10 @@
                         <div class="info-card">
                             <div class="info-card-title">The Canary Islands</div>
                             <div class="info-card-sub">Favorite destination &mdash; owns a summer house there</div>
+                        </div>
+                        <div class="info-card">
+                            <div class="info-card-title">MTB / Gravel Cycling</div>
+                            <div class="info-card-sub">Mountain biking and gravel riding enthusiast</div>
                         </div>
                         <div class="info-card">
                             <div class="info-card-title">DIY Projects</div>
